@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Finance Academy — Fintech PM Edition</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0f0d0a;color:#e8dcc8;font-family:'DM Sans',system-ui,sans-serif;min-height:100vh;}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:#3a3028;border-radius:2px}
+a{color:inherit;text-decoration:none;}
+.fade{animation:fadeUp .3s ease forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.mc{transition:all .2s;cursor:pointer;}.mc:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,0,0,.3);}
+.tr{transition:all .18s;cursor:pointer;}.tr:hover{background:#1e1a14!important;transform:translateX(3px);}
+.ar{transition:all .15s;cursor:pointer;}
+.btn{background:none;border:1px solid #1c1810;border-radius:9px;padding:.65rem 1rem;cursor:pointer;font-family:inherit;color:#3a2e20;font-size:.75rem;transition:all .15s;width:100%;}
+.btn:hover{border-color:#4a4030;color:#7a6e60;}
+.nav-tag{background:none;border:1px solid #2a2418;color:#4a4030;border-radius:7px;padding:.28rem .65rem;font-size:.7rem;cursor:pointer;font-family:inherit;transition:all .15s;}
+.nav-tag.active,.nav-tag:hover{border-color:#C8A96E;color:#C8A96E;background:#1c1810;}
+input{background:#16130f;border:1px solid #2a2418;border-radius:9px;padding:.65rem .85rem;color:#e8dcc8;font-size:.81rem;font-family:inherit;width:100%;transition:border-color .15s;}
+input:focus{outline:none;border-color:#C8A96E;}
+pre{font-family:monospace;color:#90c490;font-size:.77rem;line-height:1.5;background:#0a0905;padding:.8rem;border-radius:8px;overflow-x:auto;margin:.5rem 0;border:1px solid #1e1a14;white-space:pre;}
+h1{font-family:Georgia,serif;font-size:1.65rem;font-weight:700;line-height:1.22;}
+h2.lesson-h2{color:#C8A96E;font-size:.97rem;font-family:Georgia,serif;font-weight:700;margin-top:1.4rem;margin-bottom:.35rem;padding-bottom:.25rem;}
+h3.lesson-h3{color:#9a8860;font-size:.87rem;font-weight:600;margin-top:.7rem;margin-bottom:.15rem;}
+p.lesson-p{color:#b8b0a0;line-height:1.68;margin:.12rem 0;font-size:.83rem;}
+.bullet{display:flex;gap:.5rem;margin-bottom:.2rem;padding-left:.3rem;}
+.bullet-dot{color:#C8A96E;flex-shrink:0;font-size:.75rem;margin-top:.35rem;}
+.num-item{display:flex;gap:.55rem;margin-bottom:.22rem;}
+.num-dot{color:#C8A96E;flex-shrink:0;font-weight:700;font-size:.78rem;min-width:16px;margin-top:.2rem;}
+strong.ls{color:#e8dcc8;font-weight:600;}
+code.lc{background:#1a1410;color:#C8A96E;padding:1px 5px;border-radius:3px;font-size:.82em;font-family:monospace;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const LESSONS = {
+
+"what-is-money": `## 🧠 Core Concept
+Money is any broadly accepted medium of exchange that solves the "double coincidence of wants" problem — the need for two parties to each have exactly what the other wants in a barter system. Modern money has three jobs: medium of exchange, store of value, and unit of account. Everything from sea shells to Bitcoin has served as money; what matters is collective trust.
+
+## 🗺️ Visual Diagram
+\`\`\`
+FORMS OF MONEY THROUGH HISTORY
+───────────────────────────────────────────────
+Commodity Money     Barter → Gold/Silver coins
+(backed by goods)   Value = intrinsic worth
+
+Representative      Paper notes → redeemable
+Money               for fixed amount of gold
+(Gold Standard)     Ended: US 1971 (Nixon)
+
+Fiat Money          AUD, USD, EUR today
+(backed by trust)   Value = government decree
+                    + collective belief
+
+Digital Money       Bank deposits (already
+                    digital), CBDC (coming)
+
+Cryptocurrency      Bitcoin, ETH
+                    Value = network consensus
+───────────────────────────────────────────────
+\`\`\`
+
+## ⚙️ How It Works
+1. A government declares a currency legal tender — meaning it must be accepted for debts
+2. A central bank (e.g. RBA) controls money supply via interest rates and bond purchases
+3. Commercial banks multiply money through lending (see: How Banks Work)
+4. Trust is maintained through stable inflation, rule of law, and economic output
+5. If trust breaks down (hyperinflation — e.g. Zimbabwe 2008), people abandon the currency
+
+## 🌍 Real-World Example
+The Australian Dollar (AUD) is fiat money. It's not backed by gold — it's backed by the Australian government's creditworthiness, the RBA's monetary policy, and AU's economic output. When you tap your card at a café, you're transferring a digital record of that trust — no physical money moves.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+Fintechs like Airwallex and Wise are fundamentally in the business of moving fiat money across borders more efficiently than banks. When an interviewer asks "what problem does Airwallex solve?" — the answer roots in this: correspondent banking inflates costs and delays because each hop between currencies relies on a chain of trusted intermediaries. Understanding fiat = understanding why that friction exists.
+
+## 🔑 Key Terms
+**Fiat money** — currency with no intrinsic value, backed only by government decree and trust
+**Commodity money** — currency with intrinsic value (gold, silver, grain)
+**Legal tender** — currency that must legally be accepted for payment of debts
+**Money supply (M1/M2/M3)** — measures of how much money exists: M1 = cash + deposits, M2 adds savings, M3 adds institutional deposits
+**Hyperinflation** — rapid, excessive inflation that destroys a currency's purchasing power
+**Central bank** — institution managing a country's currency, money supply, and interest rates
+
+## ❓ Test Yourself
+Q: Why did countries abandon the gold standard?
+A: It limited governments' ability to expand money supply during crises. When economies needed stimulus (wars, recessions), they couldn't print more money without holding more gold. Nixon ended US dollar-gold convertibility in 1971 to allow more economic flexibility.
+
+Q: How does "trust" actually work in fiat money?
+A: It's circular but self-reinforcing — people accept AUD because they believe others will too. The government reinforces this by requiring tax payments in AUD, making it universally needed. Inflation erodes trust; hyperinflation destroys it.
+
+Q: As a PM at a payments fintech, why does this matter?
+A: Every product you build sits on top of this trust infrastructure. FX products, cross-border transfers, wallets — all depend on the relative trust in different fiat currencies. Currency volatility is a product risk you must design for.`,
+
+"banking-basics": `## 🧠 Core Concept
+Banks are fundamentally in the business of maturity transformation — they borrow short (your deposit, which you can withdraw tomorrow) and lend long (a 30-year mortgage). This mismatch is profitable but risky. The fractional reserve system means banks only hold a fraction of deposits as cash — the rest is lent out, creating new money in the process.
+
+## 🗺️ Visual Diagram
+\`\`\`
+HOW A BANK CREATES MONEY (Fractional Reserve)
+─────────────────────────────────────────────
+You deposit        $10,000
+                      │
+Bank keeps         $1,000  (10% reserve)
+Bank lends out     $9,000  → Borrower deposits
+                              at another bank
+                                   │
+                   That bank keeps $900
+                   That bank lends $8,100 → ...
+
+RESULT: $10,000 deposit → ~$90,000 in economy
+        This is the "money multiplier" effect
+─────────────────────────────────────────────
+BANK BALANCE SHEET
+┌─────────────────┬──────────────────┐
+│    ASSETS       │   LIABILITIES    │
+├─────────────────┼──────────────────┤
+│ Loans (long)    │ Deposits (short) │
+│ Investments     │ Borrowings       │
+│ Cash reserves   │ Equity (capital) │
+└─────────────────┴──────────────────┘
+\`\`\`
+
+## ⚙️ How It Works
+1. Customer deposits $10,000 — this is a liability for the bank (they owe it back)
+2. Bank holds $1,000 as reserve (regulatory minimum)
+3. Bank lends $9,000 to a borrower at, say, 6% interest
+4. Borrower deposits $9,000 at another bank — that bank lends $8,100
+5. This chain creates the "money multiplier" — small reserves amplify money supply
+6. Banks profit from the spread: paying 1% on deposits, earning 6% on loans = 5% net interest margin (NIM)
+
+## 🌍 Real-World Example
+CBA (one of AU's Big 4) has ~$1.1 trillion in assets, mostly home loans. When you put $100K in a CBA savings account at 4.5%, CBA lends that money as a mortgage at 6.5%. The 2% spread × billions of dollars = their core profit. This is why banks fought hard against Sympli's settlement disruption — it touched the mortgage disbursement step directly.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+At Sympli you worked with the Big 4 on the settlement layer of mortgages — the moment when the bank actually disburses loan funds to the seller. That's the culmination of the entire lending cycle you now understand. For Airwallex: they hold customer funds but are NOT a bank — they don't lend them out, which is why they have a different regulatory footprint (e-money licence vs banking licence).
+
+## 🔑 Key Terms
+**Fractional reserve banking** — system where banks hold only a fraction of deposits as reserves
+**Net Interest Margin (NIM)** — difference between interest earned on loans and interest paid on deposits
+**Maturity transformation** — borrowing short-term, lending long-term
+**Reserve requirement** — minimum % of deposits a bank must hold (AU: managed via liquidity ratios)
+**Money multiplier** — how an initial deposit creates multiple times that amount in the economy
+**Bank run** — when many depositors withdraw simultaneously, exceeding reserves (Silicon Valley Bank 2023)
+
+## ❓ Test Yourself
+Q: If banks only hold 10% in reserves, how are deposits safe?
+A: Government deposit guarantees (AU: $250K per institution via APRA's FCS scheme) + capital requirements + regulatory oversight. Banks also hold more than the minimum in practice. Still, bank runs happen — SVB failed in 48 hours in 2023.
+
+Q: Why would a fintech like Airwallex NOT want a full banking licence?
+A: Banking licences require massive capital reserves, APRA oversight, stress testing, and strict lending rules. An e-money or stored value licence is lighter — you can hold and move customer funds without lending them. Lower regulatory burden = faster, leaner operations.
+
+Q: What's a bank's biggest risk?
+A: Credit risk (borrowers default) + liquidity risk (can't meet withdrawal demands) + interest rate risk (rates change and squeeze the NIM). The 2008 crisis was credit risk + liquidity risk hitting simultaneously.`,
+
+"central-banks": `## 🧠 Core Concept
+Central banks are the "bank of banks" — they don't serve the public but instead manage the entire monetary system. Their two core mandates are typically price stability (keep inflation ~2%) and full employment. They do this primarily by setting the interest rate at which commercial banks borrow overnight, which cascades through every rate in the economy.
+
+## 🗺️ Visual Diagram
+\`\`\`
+CENTRAL BANK TRANSMISSION MECHANISM
+─────────────────────────────────────────────
+RBA raises        Commercial banks
+cash rate   →     raise mortgage/     →  Less
+(e.g. +0.25%)     loan rates             borrowing
+
+                  Banks pay more      →  More
+                  on savings             saving
+
+                  AUD becomes         →  Cheaper
+                  more attractive        imports
+
+RESULT: Less spending → Lower inflation
+─────────────────────────────────────────────
+KEY CENTRAL BANKS
+┌──────────┬──────────────┬────────────────┐
+│ Country  │ Central Bank │ Key Rate       │
+├──────────┼──────────────┼────────────────┤
+│ AU       │ RBA          │ Cash Rate      │
+│ US       │ Federal Reserve│ Fed Funds    │
+│ EU       │ ECB          │ Deposit Rate   │
+│ UK       │ Bank of England│ Bank Rate    │
+│ SG       │ MAS          │ Exchange Rate  │
+└──────────┴──────────────┴────────────────┘
+\`\`\`
+
+## ⚙️ How It Works
+1. Central bank sets the overnight cash rate (e.g. RBA cash rate = 4.35% in 2024)
+2. Commercial banks borrow from each other at ~this rate to manage daily reserves
+3. Banks pass rate changes to customers — mortgages, savings accounts, business loans
+4. Higher rates → more expensive borrowing → less spending → lower inflation
+5. Central banks also use Quantitative Easing (QE) — buying bonds to inject money when rates hit zero
+6. Forward guidance: simply signalling future rate moves influences markets immediately
+
+## 🌍 Real-World Example
+2022-2023: RBA raised rates 13 times (0.1% → 4.35%) to fight post-COVID inflation. Every 0.25% rise added ~$75/month to a $500K variable mortgage. This directly cooled the property market and consumer spending — exactly the intended effect. Sympli's settlement volumes would have tracked this slowdown.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+Interest rates are the operating environment for every fintech. When rates rise: (1) BNPL products get destroyed (their cost of capital rises), (2) savings products become attractive (Airwallex's yield/treasury products shine), (3) mortgage volumes fall (Sympli-type settlement volumes drop). In interviews, framing your roadmap decisions against the macro rate environment shows serious business maturity.
+
+## 🔑 Key Terms
+**Cash rate / Fed Funds rate** — the overnight rate set by the central bank; the anchor for all other rates
+**Quantitative Easing (QE)** — central bank buying bonds to inject money into the economy
+**Quantitative Tightening (QT)** — reverse of QE; selling bonds to reduce money supply
+**Inflation** — general rise in prices; target ~2% in most developed economies
+**Forward guidance** — central bank communication about future policy to influence expectations
+**Yield curve** — graph of interest rates across different maturities; inverted curve signals recession
+
+## ❓ Test Yourself
+Q: Why does raising interest rates reduce inflation?
+A: Higher rates increase borrowing costs → less credit taken → less spending → less demand → prices stabilise. Also strengthens currency → cheaper imports → less imported inflation.
+
+Q: How does the RBA differ from MAS (Singapore)?
+A: MAS uses exchange rate policy as its primary tool (managing SGD strength) rather than interest rates. This is because Singapore is a tiny, highly open economy where exchange rates have more impact than domestic interest rates.
+
+Q: Why would a PM at a yield/treasury product team care deeply about central bank decisions?
+A: Your product's core value proposition (return on idle cash) is directly set by central bank rates. When the RBA cuts, your yield drops and you need to defend your product. When rates are high, it's your biggest growth moment.`,
+
+"financial-system": `## 🧠 Core Concept
+The financial system is the network of institutions, markets, and infrastructure that channels money from those who have it to those who need it. It's divided into the banking sector (deposit-taking, lending), capital markets (stocks, bonds), and the payments infrastructure that connects them all. Regulators sit above it all, setting rules to prevent systemic collapse.
+
+## 🗺️ Visual Diagram
+\`\`\`
+THE FINANCIAL SYSTEM MAP
+─────────────────────────────────────────────
+         REGULATORS
+  ┌──────────────────────────┐
+  │ APRA (banks, insurance)  │
+  │ ASIC (markets, conduct)  │
+  │ RBA (monetary, payments) │
+  └──────────────────────────┘
+              │ oversees
+   ┌──────────┴────────────┐
+   │                       │
+BANKING SECTOR      CAPITAL MARKETS
+┌──────────────┐    ┌───────────────┐
+│ Commercial   │    │ Stock exchange│
+│ banks (Big 4)│    │ Bond markets  │
+│ Mutuals/CUs  │    │ FX markets    │
+│ Neobanks     │    │ Derivatives   │
+└──────────────┘    └───────────────┘
+        │                   │
+        └─────────┬─────────┘
+               PAYMENTS
+            INFRASTRUCTURE
+         ┌─────────────────┐
+         │ NPP / RITS      │
+         │ SWIFT / Visa/MC │
+         │ EFTPOS          │
+         └─────────────────┘
+\`\`\`
+
+## ⚙️ How It Works
+1. Households and businesses deposit surplus money into banks or invest in capital markets
+2. Banks intermediate — lending to those who need capital (businesses, mortgages)
+3. Capital markets allow direct funding — companies issue shares/bonds to investors
+4. The payments infrastructure moves money between all participants
+5. Regulators set capital requirements, conduct rules, and systemic risk limits
+6. Central bank acts as lender of last resort if a systemic institution fails
+
+## 🌍 Real-World Example
+Airwallex sits at the intersection: it's not a bank but uses the banking system (holds funds at licensed institutions), operates in capital markets (FX trading), and competes with traditional payments infrastructure (SWIFT). This is what makes it a "fintech" — it uses technology to participate in the financial system more efficiently than incumbents.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+Understanding the full map helps you articulate where your product sits and who the stakeholders are. "We sit between the banking sector and payments infrastructure, abstracting complexity for SMEs" is a much stronger answer than "we move money." Also: regulators appear in every fintech PM's roadmap — knowing who APRA vs ASIC vs RBA are and what they care about signals seriousness.
+
+## 🔑 Key Terms
+**Systemic risk** — risk of collapse spreading across the entire financial system (contagion)
+**Too big to fail** — institutions so large their failure would devastate the economy; get implicit government backing
+**Shadow banking** — financial intermediation outside traditional banks (hedge funds, fintechs, money market funds)
+**Financial intermediation** — the role of channelling funds between savers and borrowers
+**Lender of last resort** — central bank's role providing emergency liquidity to failing banks
+**Prudential regulation** — rules focused on financial institution safety/soundness (APRA's domain)
+
+## ❓ Test Yourself
+Q: What's the difference between APRA and ASIC?
+A: APRA = prudential regulator (ensures banks/insurers don't collapse, sets capital requirements). ASIC = conduct regulator (ensures fair markets, protects consumers, licenses financial advisers). A bank can satisfy APRA but still be investigated by ASIC for misconduct.
+
+Q: Why do fintechs often hold an AFSL or ADI licence rather than a full banking licence?
+A: A full ADI (Authorised Deposit-taking Institution) licence requires massive capital reserves and APRA oversight. Most fintechs hold lighter licences (AFSL for advice/dealing, or a stored value/e-money licence) that allow them to operate specific functions without the full burden of banking regulation.`,
+
+"time-value": `## 🧠 Core Concept
+A dollar today is worth more than a dollar tomorrow — because today's dollar can be invested to earn a return. This "time value of money" is the foundation of all financial valuation: loan pricing, bond yields, investment decisions, and company valuations. The discount rate is how much you reduce future cash flows to express their present value.
+
+## 🗺️ Visual Diagram
+\`\`\`
+TIME VALUE OF MONEY
+─────────────────────────────────────────────
+FUTURE VALUE (compounding forward):
+$1,000 today at 5% per year:
+Year 0: $1,000
+Year 1: $1,050   ($1,000 × 1.05)
+Year 2: $1,102   ($1,050 × 1.05)
+Year 5: $1,276
+Year 10: $1,629  ← Power of compounding
+
+PRESENT VALUE (discounting back):
+"What is $1,000 in 3 years worth TODAY at 5%?"
+PV = $1,000 / (1.05)³ = $864
+
+NET PRESENT VALUE (investment decision):
+Cost today: $800
+Returns: $300/yr for 3 years at 5% discount
+NPV = -$800 + $286 + $272 + $259 = +$17 ✓
+(Positive NPV = invest. Negative = don't.)
+─────────────────────────────────────────────
+\`\`\`
+
+## ⚙️ How It Works
+1. Compounding: money grows exponentially when returns are reinvested (FV = PV × (1+r)ⁿ)
+2. Discounting: reverse of compounding — find today's value of a future amount (PV = FV / (1+r)ⁿ)
+3. NPV: sum of all discounted future cash flows minus upfront cost
+4. Positive NPV = value-creating investment; negative NPV = value-destroying
+5. The discount rate reflects risk — higher risk = higher rate = lower present value
+
+## 🌍 Real-World Example
+When Airwallex holds $10M of customer float (money in transit), and invests it overnight at 4.5% (RBA cash rate), they earn ~$1,233/day. This is the "yield on float" — a meaningful revenue line for payment processors. The time value of money is literally their business model for that revenue stream.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+NPV and ROI are the language of prioritisation at senior PM level. When you pitch a roadmap item, finance stakeholders think in these terms: "what's the present value of future revenue this generates, versus the cost to build?" Airwallex's yield/treasury products are entirely built around time value of money — holding customer money for even hours generates return.
+
+## 🔑 Key Terms
+**Present Value (PV)** — today's value of a future cash flow, discounted at a given rate
+**Future Value (FV)** — value of today's money at a future point, assuming compound growth
+**Net Present Value (NPV)** — sum of discounted future cash flows minus initial investment
+**Discount rate** — rate used to reduce future cash flows to present value; reflects risk + opportunity cost
+**Compounding** — earning returns on returns; exponential growth over time
+**Float** — money held in transit between sender and receiver; earns interest for the holder
+
+## ❓ Test Yourself
+Q: Why does a higher discount rate lower the value of a project?
+A: A higher rate means future cash flows are worth less today — you're demanding more return to compensate for risk or time. A $1,000 payment in 5 years is worth $784 at 5% discount but only $621 at 10%.
+
+Q: How does float revenue work at a payments company?
+A: When a customer sends $10,000 via Airwallex, it may sit in Airwallex's account for 1-2 days before reaching the recipient. Airwallex invests that overnight. At scale (billions in daily flow), even one day's interest is significant revenue.`,
+
+"credit-basics": `## 🧠 Core Concept
+Credit is the ability to borrow money with a promise to repay. Lenders assess creditworthiness using credit scores — numerical summaries of your repayment history and financial behaviour. In Australia, credit reporting is "comprehensive" — it shows both positive (on-time payments) and negative (defaults) history, unlike older systems that only showed negatives.
+
+## 🗺️ Visual Diagram
+\`\`\`
+CREDIT SCORING SYSTEM (AU)
+─────────────────────────────────────────────
+Credit Bureaus (collect data):
+┌─────────────┐ ┌──────────────┐ ┌─────────┐
+│  Equifax    │ │  Experian    │ │ Illion  │
+└─────────────┘ └──────────────┘ └─────────┘
+       │               │               │
+       └───────────────┴───────────────┘
+                       │
+               Credit Report
+         ┌─────────────────────────┐
+         │ Payment history (35%)   │
+         │ Amounts owed (30%)      │
+         │ Length of history (15%) │
+         │ New credit (10%)        │
+         │ Credit mix (10%)        │
+         └─────────────────────────┘
+                       │
+               Credit Score
+         ┌─────────────────────────┐
+         │ 800-1200: Excellent      │
+         │ 700-799:  Good           │
+         │ 500-699:  Average        │
+         │ 300-499:  Below average  │
+         └─────────────────────────┘
+\`\`\`
+
+## ⚙️ How It Works
+1. Every time you apply for credit, open an account, or miss a payment, bureaus record it
+2. Lenders query bureaus when you apply — a "hard inquiry" (slightly lowers score)
+3. Bureau data feeds into a score (Equifax: 0-1200, Experian: 0-1000)
+4. Lender uses score + their own criteria (income, expenses) to approve/decline/price the loan
+5. Higher score = lower interest rate offered (less risk to lender)
+6. Comprehensive credit reporting (CCR) — since 2018 in AU — means positive history helps too
+
+## 🌍 Real-World Example
+Airwallex's SME customers often need credit products (working capital loans, credit cards). Airwallex (or embedded lending partners) would assess creditworthiness using bureau data plus their own transaction data — actually better than bureaus alone, since they can see real cash flow patterns.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+Alternative credit scoring is a hot fintech theme — using transaction data, bank statements, or even social data instead of (or alongside) traditional bureau scores. This unlocks credit for thin-file customers (recent immigrants, young people, small businesses) who have limited credit history but demonstrable income. If you're ever asked about lending PM roles, this is the "disruption" angle.
+
+## 🔑 Key Terms
+**Credit score** — numerical representation of creditworthiness (AU: 0-1200 Equifax)
+**Credit bureau** — company collecting and selling credit data (Equifax, Experian, Illion in AU)
+**Hard inquiry** — credit check that appears on your report (applied for credit)
+**Soft inquiry** — check that doesn't affect score (checking your own score, pre-approval)
+**Comprehensive credit reporting (CCR)** — AU system recording both positive and negative history
+**Default** — formal record of failure to repay, stays on report 5 years in AU
+
+## ❓ Test Yourself
+Q: Why does applying for multiple credit products in a short period hurt your score?
+A: Each application triggers a hard inquiry. Multiple inquiries signal potential financial stress or "credit shopping" — a risk flag for lenders. Rate-shopping for mortgages is treated more leniently (multiple inquiries within 14-45 days counted as one).
+
+Q: How is alternative credit scoring disrupting traditional lending?
+A: Fintechs use open banking data (real bank transactions), payroll data, or platform data (e.g. Shopify sales history for merchants) to assess creditworthiness more accurately than bureau scores alone. This serves thin-file customers and SMEs underserved by traditional banks.`,
+
+"loans": `## 🧠 Core Concept
+A loan is an agreement to receive money now and repay it over time with interest. The interest compensates the lender for risk and the time value of money. APR (Annual Percentage Rate) is the true cost of borrowing including all fees — the only fair way to compare loans. Amortisation is how repayments are structured to pay off both principal and interest over the loan term.
+
+## 🗺️ Visual Diagram
+\`\`\`
+LOAN AMORTISATION (how repayments work)
+$100,000 loan, 6% p.a., 3 years, monthly payments
+
+Month 1: Payment $3,042
+  ├── Interest: $500   (100,000 × 6% / 12)
+  └── Principal: $2,542
+
+Month 2: Payment $3,042
+  ├── Interest: $487   (97,458 × 6% / 12)
+  └── Principal: $2,555
+
+...interest portion shrinks each month
+   as principal reduces...
+
+Month 36: Payment $3,042
+  ├── Interest: $15
+  └── Principal: $3,027
+─────────────────────────────────────────────
+LOAN TYPES COMPARISON
+┌──────────────┬──────────────┬─────────────┐
+│ Type         │ Secured?     │ Rate        │
+├──────────────┼──────────────┼─────────────┤
+│ Mortgage     │ Yes (house)  │ 5-7%        │
+│ Car loan     │ Yes (car)    │ 7-10%       │
+│ Personal     │ No           │ 10-20%      │
+│ Credit card  │ No           │ 20-22%      │
+│ Payday loan  │ No           │ 400%+ APR   │
+└──────────────┴──────────────┴─────────────┘
+\`\`\`
+
+## ⚙️ How It Works
+1. Borrower applies, lender assesses risk (credit score, income, assets)
+2. Lender offers terms: amount, rate, term, fees
+3. APR = total annual cost including all fees (always higher than nominal rate)
+4. Fixed rate: payment stays same throughout term (certainty)
+5. Variable rate: payment changes with market rates (risk/reward)
+6. Early repayment may incur break fees (especially fixed rate mortgages)
+
+## 🌍 Real-World Example
+Sympli's settlement process is the endpoint of a mortgage journey. By the time settlement occurs, the borrower has been through: application → credit assessment → approval → valuation → legal → settlement (Sympli's layer). The $500K disbursed at settlement started as a loan agreement months earlier.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+BNPL (Buy Now Pay Later) is a loan product — typically zero-interest for the consumer, funded by merchant fees. It exploded when interest rates were near zero, but got hammered when rates rose (cost of funding the deferred payments increased). Understanding loan economics explains the entire BNPL rise and fall.
+
+## 🔑 Key Terms
+**Principal** — the original loan amount, excluding interest
+**APR (Annual Percentage Rate)** — total annual borrowing cost including fees; standardised comparison metric
+**Amortisation** — systematic repayment of loan through regular payments covering interest + principal
+**Secured loan** — backed by collateral (house, car); lower rate, lender can seize asset on default
+**Unsecured loan** — no collateral; higher rate, lender has limited recourse
+**Fixed vs variable rate** — fixed locks in rate; variable moves with market (e.g. RBA cash rate + margin)
+
+## ❓ Test Yourself
+Q: Why is APR always higher than the stated interest rate?
+A: APR includes all fees (origination fee, monthly account fees, annual card fee) spread over the loan term. A "6% mortgage" with $5,000 in fees has a higher APR — APR is the honest, comparable number.
+
+Q: Why did rising interest rates hurt BNPL companies so badly?
+A: BNPL companies borrow capital to fund the deferred payments they advance to merchants. When interest rates rose from ~0% to 4-5%, their cost of capital rose sharply. Since most BNPL products charge merchants (not consumers), they couldn't easily pass costs on. Margins collapsed.`,
+
+"debt-instruments": `## 🧠 Core Concept
+Debt instruments are financial contracts representing borrowed money that must be repaid. They range from government bonds (safest, lowest return) to junk bonds (risky, high return). For fintechs, the most relevant instruments are the ones customers use: mortgages, revolving credit lines, and bonds used for corporate funding.
+
+## 🗺️ Visual Diagram
+\`\`\`
+DEBT INSTRUMENT SPECTRUM
+─────────────────────────────────────────────
+Lower Risk ←────────────────────────► Higher Risk
+Lower Return                          Higher Return
+
+Govt Bonds   Corp Bonds   Mortgages   Personal   Payday
+(AAA)        (BBB-A)      (secured)   Loans      Loans
+0.5-4%       3-8%         5-7%        10-20%     400%+
+
+REVOLVING vs TERM DEBT
+┌─────────────────┬──────────────────────────┐
+│ Term Loan       │ Revolving Credit          │
+├─────────────────┼──────────────────────────┤
+│ Fixed amount    │ Draw/repay repeatedly     │
+│ Fixed schedule  │ Flexible repayment        │
+│ e.g. mortgage   │ e.g. credit card, HELOC   │
+│ Fully drawn day1│ Draw as needed            │
+└─────────────────┴──────────────────────────┘
+\`\`\`
+
+## ⚙️ How It Works
+1. Bonds: issuer (govt/company) borrows money from many investors, pays fixed coupon, returns principal at maturity
+2. Bond price and yield move inversely — if rates rise, existing bonds are worth less
+3. Mortgages: secured by property; in default, lender can sell the house
+4. Revolving credit: approved limit, draw and repay repeatedly (credit cards, business overdrafts)
+5. Credit rating agencies (S&P, Moody's, Fitch) rate debt — AAA to D, determines interest rate
+
+## 🌍 Real-World Example
+Airwallex uses revolving credit facilities (corporate credit lines) to fund operations and manage FX positions. When they offer SME customers working capital products, they're offering term loans or revolving facilities funded by Airwallex's own balance sheet or third-party lenders.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+Understanding revolving credit is critical for card product PMs. Credit cards are revolving facilities — the interest model, minimum payment requirements, and credit limit management are all core product mechanics. For Airwallex: the corporate card product is a revolving credit line with specific draw/repay mechanics you'd need to design around.
+
+## 🔑 Key Terms
+**Bond** — debt instrument where investor lends to issuer in exchange for coupon payments and principal return
+**Coupon rate** — fixed interest rate paid on a bond annually
+**Yield** — actual return on a bond given current market price (moves inverse to price)
+**Revolving credit** — credit line that can be drawn and repaid repeatedly up to a limit
+**Covenant** — conditions attached to debt (e.g. maintain minimum cash balance)
+**Credit rating** — assessment of creditworthiness by agencies (AAA to D)
+
+## ❓ Test Yourself
+Q: If interest rates rise, what happens to the price of existing bonds?
+A: Bond prices fall. New bonds offer higher coupons, making older lower-coupon bonds less attractive. Investors demand a discount to hold them. This is why bond portfolios lose value when rates rise — exactly what happened globally in 2022.
+
+Q: What's the difference between a credit card and a personal loan for the borrower?
+A: Credit card = revolving, flexible, higher rate (20%+), minimum payment trap. Personal loan = fixed term, fixed repayment, lower rate (10-15%), forces discipline. For PMs: credit cards generate more revenue per dollar lent due to higher rates and persistent balances.`,
+
+"underwriting": `## 🧠 Core Concept
+Underwriting is the process lenders use to decide whether to extend credit, and at what price. It's fundamentally a risk pricing exercise — estimating the probability that a borrower defaults and charging enough to cover expected losses plus profit. Traditional underwriting uses bureau scores + income; modern fintech underwriting adds alternative data and ML models.
+
+## 🗺️ Visual Diagram
+\`\`\`
+TRADITIONAL UNDERWRITING PROCESS
+─────────────────────────────────────────────
+Application
+     │
+     ▼
+Identity Verification (KYC)
+     │
+     ▼
+Credit Bureau Pull ──► Credit Score
+     │
+     ▼
+Income Verification ──► DTI Ratio
+     │
+     ▼
+Asset Assessment ──► LTV Ratio (if secured)
+     │
+     ▼
+Risk Decision
+┌───────────┬──────────────┬──────────────┐
+│  APPROVE  │  REFER       │   DECLINE    │
+│ (auto)    │ (human review│ (auto)       │
+│           │  for edge    │              │
+│           │  cases)      │              │
+└───────────┴──────────────┴──────────────┘
+     │
+     ▼
+Risk-Based Pricing
+(Higher risk = higher rate offered)
+\`\`\`
+
+## ⚙️ How It Works
+1. LTV (Loan-to-Value): $800K loan on $1M property = 80% LTV. Above 80% = LMI required
+2. DTI (Debt-to-Income): total monthly debt payments / gross monthly income. Above 43% = high risk
+3. Credit score: minimum threshold (e.g. 650+) plus tiered pricing above it
+4. Automated decisioning: rules engine scores applicants, most approved/declined instantly
+5. Referral queue: borderline cases reviewed by credit analysts
+6. Risk-based pricing: same product, different rates (e.g. 6.5% for 700+ score, 8% for 600-699)
+
+## 🌍 Real-World Example
+Airwallex's SME expense card underwriting doesn't use traditional consumer credit — it uses business transaction data (revenue, cash flow patterns, industry) to set spending limits. This is "cashflow underwriting" — more accurate for SMEs than personal credit scores because it reflects actual business health.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+PM underwriting decisions are product decisions: what's your minimum credit score? Do you serve thin-file customers? How do you handle edge cases? Every threshold you set trades off approval rate (volume) against loss rate (risk). This is a core fintech PM skill — balancing growth vs credit quality.
+
+## 🔑 Key Terms
+**LTV (Loan-to-Value)** — loan amount ÷ asset value; above 80% typically requires Lenders Mortgage Insurance (LMI)
+**DTI (Debt-to-Income)** — monthly debt payments ÷ monthly gross income; below 36% preferred
+**Probability of Default (PD)** — statistical likelihood a borrower defaults within 12 months
+**Loss Given Default (LGD)** — % of exposure lost if borrower defaults (after collateral recovery)
+**Expected Loss (EL)** — PD × LGD × Exposure; the statistical cost of lending to a segment
+**Risk-based pricing** — charging higher rates to higher-risk borrowers to compensate for elevated expected loss
+
+## ❓ Test Yourself
+Q: Why do fintechs claim their underwriting is better than banks'?
+A: Banks rely on lagging bureau data. Fintechs with open banking access can see real-time transaction data — actual income credits, spending patterns, existing debt obligations — for more accurate, current risk assessment. Cashflow-based underwriting is more predictive for thin-file or self-employed borrowers.
+
+Q: What is adverse selection in lending?
+A: When your underwriting criteria are too loose, you attract the highest-risk borrowers (who were rejected everywhere else). This concentrates bad debt in your portfolio — the classic "lemons problem." Fintech lenders who grew fast with lax criteria (e.g. some BNPL players) discovered this painfully.`,
+
+"debt-economy": `## 🧠 Core Concept
+Debt is not inherently bad — it's the engine of economic growth when used productively. Ray Dalio's debt cycle framework explains how economies expand through credit creation and contract painfully when debts become unsustainable. Understanding debt cycles explains almost every major financial crisis and why central banks intervene the way they do.
+
+## 🗺️ Visual Diagram
+\`\`\`
+RAY DALIO'S DEBT CYCLE
+─────────────────────────────────────────────
+SHORT-TERM DEBT CYCLE (5-8 years)
+Expansion → Credit growth → Inflation
+→ Rate rise → Slowdown → Rate cut → Repeat
+
+LONG-TERM DEBT CYCLE (75-100 years)
+         Peak
+        /     \\
+       /       \\  ← Deleveraging
+      /         \\   (painful)
+─────/           \\──────────────
+Start             Depression
+(1945)            (2008 was
+                   near-miss)
+
+LEVERAGE LEVELS
+┌─────────────────────────────────────┐
+│ Good leverage: invest in productive │
+│ assets, returns exceed debt cost    │
+│                                     │
+│ Bad leverage: fund consumption,     │
+│ asset bubbles, speculative bets     │
+└─────────────────────────────────────┘
+\`\`\`
+
+## ⚙️ How It Works
+1. In good times, borrowing increases → spending rises → incomes rise → more borrowing
+2. Debt grows faster than income → eventually servicing costs become unsustainable
+3. Deleveraging: people pay down debt → spending falls → incomes fall → asset prices crash
+4. Beautiful deleveraging (Dalio's term): managed via mix of austerity, debt restructuring, money printing
+5. Ugly deleveraging: too much austerity or printing → depression or hyperinflation
+
+## 🌍 Real-World Example
+Australia avoided the 2008 crisis largely due to (1) strong bank regulation via APRA, (2) China commodity demand keeping AU economy strong, and (3) government stimulus. But AU has one of the world's highest household debt-to-income ratios (~180%) due to property prices — a slow-burning long-term cycle risk.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+Macro literacy separates good PMs from great ones. When asked "what's the biggest risk to Airwallex's growth in the next 2 years?" — a candidate who mentions recession risk, SME credit contraction, and cross-border payment volume decline from a global slowdown shows they think beyond features. Debt cycle awareness = macro awareness.
+
+## 🔑 Key Terms
+**Leverage** — using debt to amplify returns (and losses)
+**Deleveraging** — paying down debt; reduces spending and economic activity
+**Debt-to-income ratio** — total debt ÷ annual income; measure of debt sustainability
+**Debt service ratio** — debt repayments as % of income; above 40% = stress
+**Systemic risk** — risk that one institution's failure cascades through the system
+**Credit cycle** — expansion and contraction of credit availability over economic cycles
+
+## ❓ Test Yourself
+Q: Is government debt different from household debt?
+A: Yes — crucially. Governments issue debt in their own currency and can print money. They rarely need to "pay it back" — they just roll it over. The risk is inflation if too much is printed. Household debt must be repaid from income and is deflationary when paid down en masse.
+
+Q: How does debt deflation work?
+A: When debts become unsustainable, people sell assets to repay. Asset prices fall. Those assets were collateral for more debt — so more debt becomes unsustainable. It's a self-reinforcing spiral. Irving Fisher described this in the 1930s depression. Exactly why 2008 was so dangerous.`,
+
+"payment-rails": `## 🧠 Core Concept
+Payment rails are the infrastructure networks that move money between banks and across borders. Different rails exist for different use cases — domestic vs international, instant vs batch, high-value vs low-value. Understanding which rail is used and why determines cost, speed, and compliance requirements for any payment product.
+
+## 🗺️ Visual Diagram
+\`\`\`
+GLOBAL PAYMENT RAILS MAP
+─────────────────────────────────────────────
+DOMESTIC (Australia)
+┌──────────────────────────────────────────┐
+│ NPP (New Payments Platform)              │
+│ • Instant, 24/7, data-rich              │
+│ • PayID, Osko                           │
+│ • Up to $1M per transaction             │
+│                                         │
+│ RITS (Reserve Bank RTGS)                │
+│ • Real-time gross, interbank            │
+│ • High-value (>$1M typically)           │
+│ • Business hours only                   │
+│                                         │
+│ BECS (Bulk Electronic Clearing)         │
+│ • Batch processing (BSB/Account)        │
+│ • T+1 or T+2 (not instant)             │
+│ • Direct debit, payroll                 │
+└──────────────────────────────────────────┘
+
+INTERNATIONAL
+┌──────────────────────────────────────────┐
+│ SWIFT                                    │
+│ • Messaging only (not money movement)   │
+│ • Via correspondent banks               │
+│ • 1-5 days, 3-5% fees                  │
+│                                         │
+│ Local clearing (Airwallex/Wise model)   │
+│ • Collect locally, pay locally          │
+│ • Bypasses SWIFT                        │
+│ • Same-day, 0.5-1% fees                │
+└──────────────────────────────────────────┘
+\`\`\`
+
+## ⚙️ How It Works
+1. NPP: Sender's bank → NPP Hub → Receiver's bank in under 60 seconds, 24/7/365
+2. RITS/RTGS: each payment settles individually in central bank money — final and irrevocable
+3. BECS: payments batch overnight, net positions settled next day via RITS
+4. SWIFT: sends a payment instruction message through correspondent bank chains — money moves separately
+5. Correspondent banking: Bank A (no direct relationship with Bank C) routes via Bank B — each hop costs time and money
+6. Airwallex model: holds pre-funded accounts in each country, moves money locally using local rails, books FX internally
+
+## 🌍 Real-World Example
+A Sydney business paying a supplier in Tokyo via traditional bank: Sydney bank → SWIFT message to AU correspondent → SWIFT to JP correspondent → Tokyo bank. 3 days, 3 fees, opaque FX. Via Airwallex: AU customer pays AUD to Airwallex AU account → Airwallex books FX → Airwallex JP account sends JPY locally → same day, 0.5% fee.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+This is core Airwallex interview territory. You need to articulate WHY their rails model is superior, not just that it's "faster and cheaper." The answer: they remove correspondent bank hops by holding pre-funded accounts in 50+ countries and using local clearing rails, eliminating intermediary fees and delays. At Sympli, your settlement used RITS (high-value RTGS) for the final property settlement disbursement — that's why it was irrevocable.
+
+## 🔑 Key Terms
+**NPP** — Australia's real-time payments platform; enables PayID and Osko
+**RTGS (Real-Time Gross Settlement)** — each payment settles immediately and individually in central bank money
+**BECS** — Australia's batch clearing system for direct debits and credits
+**SWIFT** — global bank messaging network for cross-border payment instructions
+**Correspondent banking** — network of intermediary banks that route international payments
+**Payment finality** — point at which a payment is irrevocable and legally settled
+
+## ❓ Test Yourself
+Q: Why is RTGS considered "final" settlement while BECS is not?
+A: RTGS settles each transaction immediately in central bank money — the most final form. BECS nets transactions and settles the net position, so individual payments aren't confirmed until the batch settles. If a bank fails mid-day, BECS participants may not receive their payments.
+
+Q: Explain Airwallex's business model using payment rails concepts.
+A: Airwallex operates a network of pre-funded local accounts in 50+ countries. When a customer sends AUD to a Japanese supplier, Airwallex receives AUD into their AU account (NPP/BECS), books an internal FX conversion, and pays JPY from their Japanese account via Japan's local rails (Zengin). No SWIFT, no correspondent banks, no multi-day delays. Their margin is in the FX spread.`,
+
+"cards": `## 🧠 Core Concept
+The card payment system involves four parties — cardholder, merchant, issuing bank, and acquiring bank — connected by a network (Visa or Mastercard). Every card transaction involves a real-time authorisation, then a settlement. The economics are driven by interchange fees that flow from acquirer to issuer, funded by the merchant discount rate the merchant pays.
+
+## 🗺️ Visual Diagram
+\`\`\`
+THE 4-PARTY CARD MODEL
+─────────────────────────────────────────────
+CARDHOLDER              MERCHANT
+(Buyer)                 (Seller)
+    │                       │
+    │  1. Tap card           │
+    │ ─────────────────────► │
+    │                        │
+    │                   ACQUIRER
+    │                 (Merchant's bank)
+    │                  e.g. Commonwealth
+    │                   Bank Merchant
+    │                       │
+    │              2. Auth request sent
+    │                       │
+    │                   NETWORK
+    │                (Visa / Mastercard)
+    │                       │
+    │              3. Routed to issuer
+    │                       │
+    │                    ISSUER
+    │                 (Cardholder's bank)
+    │                  e.g. ANZ Visa
+    │
+    │              4. Approved/Declined
+    │              ◄──────────────────
+    
+MONEY FLOW (Settlement, T+1 or T+2):
+Merchant receives: $97.00  ($100 - 3% MDR)
+Acquirer keeps:    $0.50   (Acquirer margin)
+Scheme fee:        $0.10   (Visa/MC)
+Interchange:       $2.40   (Goes to Issuer)
+\`\`\`
+
+## ⚙️ How It Works
+1. Cardholder taps card — encrypted PAN data sent to merchant terminal
+2. Acquirer sends authorisation request to card network
+3. Network routes to issuer (identified by BIN — first 6-8 digits of card number)
+4. Issuer checks: sufficient funds/credit? Card not stolen? Fraud score OK?
+5. Issuer responds: Approved / Declined / Referred
+6. At end of day, merchant sends batch file — acquirer nets and settles minus MDR
+7. Interchange flows from acquirer to issuer as incentive to issue cards
+
+## 🌍 Real-World Example
+Airwallex issues corporate Visa cards to SME customers. Airwallex acts as the issuer (or partners with one). They earn interchange on every transaction their cardholders make — a revenue stream in addition to FX fees. This is why card issuance is strategically important for payment fintechs.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+The 4-party model is the single most important payments concept for PM interviews. Understand it cold. Key interview questions: "Who pays interchange and why?" (acquirer pays issuer, funded by merchant MDR, to incentivise card issuance and rewards programmes). "How does Airwallex make money on cards?" (FX spread + interchange income from their own issued cards).
+
+## 🔑 Key Terms
+**MDR (Merchant Discount Rate)** — total % fee merchant pays to accept card payments; typically 1-3%
+**Interchange** — fee paid by acquirer to issuer; largest component of MDR; set by Visa/MC
+**Issuer** — bank that issues the card to the cardholder; receives interchange
+**Acquirer** — bank that processes payments for the merchant; pays interchange
+**BIN (Bank Identification Number)** — first 6-8 digits identifying issuing bank and card type
+**Authorisation** — real-time approval check before payment; separate from settlement
+**Scheme fee** — fee paid to Visa/Mastercard for use of their network
+
+## ❓ Test Yourself
+Q: Why do premium credit cards (e.g. Amex Platinum) charge merchants higher fees?
+A: Higher MDR funds higher interchange, which funds the rewards programme (points, lounge access). Merchants theoretically accept this because premium cardholders spend more and convert better. Amex operates a 3-party model (no separate issuer/acquirer) and keeps the full MDR.
+
+Q: What is a chargeback and who bears the cost?
+A: A chargeback is when a cardholder disputes a transaction and their issuer reverses it. The merchant loses the sale and pays a chargeback fee (~$25-50). Acquirers pass this cost to merchants. High chargeback rates (above 1%) can result in the merchant losing card acceptance entirely — a major product risk for e-commerce PMs.`,
+
+"digital-payments": `## 🧠 Core Concept
+Digital payments abstract the underlying card or bank rails behind software interfaces. Wallets (Apple Pay, Google Pay) tokenise card numbers so the real PAN is never shared. QR codes enable merchant payments without physical terminals. The shift to digital has dramatically increased transaction volumes while simultaneously creating new fraud vectors.
+
+## 🗺️ Visual Diagram
+\`\`\`
+DIGITAL PAYMENT METHODS
+─────────────────────────────────────────────
+NFC / CONTACTLESS
+Phone/Watch ─NFC─► Terminal ─► Card rails
+(Apple Pay)  4cm    (token,      (same as
+             range   not PAN)     physical card)
+
+QR CODE
+Phone ──scan──► Merchant QR ──► A2A or card
+(WeChat,        (static or       rails
+GrabPay,        dynamic)
+PayNow SG)
+
+DIGITAL WALLET
+┌─────────────────────────────────────────┐
+│         Wallet (PayPal, Alipay)         │
+│  Stores: card tokens, bank accounts     │
+│  Can: pay, send P2P, receive            │
+│  Funded by: linked card or bank pull    │
+└─────────────────────────────────────────┘
+
+TOKENISATION
+Real PAN: 4111 1111 1111 1111
+Token:    9876 5432 1098 7654 (device-specific)
+→ Token useless if intercepted
+\`\`\`
+
+## ⚙️ How It Works
+1. Apple Pay enrolment: card PAN sent to card network → network generates token → stored on device's Secure Element
+2. At payment: device sends token + dynamic cryptogram (changes every transaction)
+3. Merchant/acquirer sends to network → network de-tokenises → sends real PAN to issuer
+4. Issuer sees real PAN; authorises normally
+5. QR payments (PayNow SG, Osko AU): either A2A (bank to bank via PayID/phone number) or card-backed
+6. Key difference: A2A QR payments bypass card networks entirely — lower cost, no interchange
+
+## 🌍 Real-World Example
+Airwallex's international expense cards use tokenisation when loaded into Apple Pay. For merchants in Singapore, PayNow QR is dominant — Airwallex must support this for local market fit. Understanding that PayNow is A2A (not card) matters for reconciliation and refund flow design.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+Tokenisation is a security and UX concept you must know for payments PM roles. "How does Apple Pay work?" is a real interview question. Also: the shift from card-rails QR to A2A QR in Asia (WeChat Pay, PayNow, UPI in India) is disrupting interchange economics globally. Fintechs targeting Asian markets must navigate both models.
+
+## 🔑 Key Terms
+**Tokenisation** — replacing real card number (PAN) with a surrogate token for security
+**NFC (Near Field Communication)** — short-range wireless tech enabling tap-to-pay
+**A2A (Account-to-Account)** — direct bank transfer bypassing card networks; lower cost
+**Dynamic cryptogram** — one-time code generated per transaction, preventing replay attacks
+**PayID** — Australia's NPP addressing system linking phone number/email to bank account
+**PAN (Primary Account Number)** — the 16-digit card number
+
+## ❓ Test Yourself
+Q: Why is tokenisation more secure than using the real card number?
+A: Tokens are device-specific and transaction-specific (dynamic cryptogram). If intercepted, the token can't be reused on a different device or for a different transaction. The real PAN never leaves the secure token vault, so even a merchant data breach exposes only useless tokens.
+
+Q: What's the difference between PayPal and Apple Pay architecturally?
+A: Apple Pay is a tokenised card payment — it puts a token version of your card on your phone, and payments run through normal card rails. PayPal is a closed-loop wallet — it holds its own balance and only touches card/bank rails when you fund or withdraw. PayPal can process P2P payments entirely without touching external networks.`,
+
+"settlement": `## 🧠 Core Concept
+Settlement is the final transfer of funds between financial institutions that completes a payment. There are two stages: clearing (calculating who owes what) and settlement (actually moving the money). These are often separated in time — you tap your card instantly but the money moves between banks the next day. Understanding settlement is critical for reconciliation, float management, and failure modes.
+
+## 🗺️ Visual Diagram
+\`\`\`
+CLEARING vs SETTLEMENT
+─────────────────────────────────────────────
+REAL-TIME (what consumer sees):
+10:23am  Tap card ──► Authorisation ──► APPROVED
+         (Funds "reserved" — not yet moved)
+
+SETTLEMENT (what banks do):
+End of day: Acquirer submits batch
+            ↓
+            Card network calculates net positions
+            ↓
+            "Bank A owes Bank B $1.2M net"
+            ↓
+T+1:        Net positions settled via RITS
+
+SETTLEMENT TIMING
+┌─────────────────────────────────────────┐
+│ Consumer card payment:  T+1 or T+2      │
+│ Instant bank transfer (NPP): seconds    │
+│ Sympli property settlement: T+0 (RITS) │
+│ Stock market (ASX): T+2                 │
+│ SWIFT international: T+1 to T+5         │
+└─────────────────────────────────────────┘
+
+NETTING EXAMPLE (saves liquidity):
+3 banks, 3 transactions:
+A→B: $1M    Gross: 3 transactions
+B→C: $1M    Net:   A→C: $1M (1 transaction)
+C→A: $0         
+\`\`\`
+
+## ⚙️ How It Works
+1. Authorisation: issuer reserves funds — consumer sees payment immediately
+2. Clearing: card network calculates net positions between all participants
+3. Settlement: net positions transferred between banks (via RTGS/central bank money)
+4. Funds available to merchant: usually T+1 or T+2 after the consumer payment
+5. Netting: instead of settling every transaction gross, banks net positions — dramatically reduces liquidity needed
+6. Failed settlement: if a bank can't settle, counterparties don't receive funds — systemic risk
+
+## 🌍 Real-World Example
+At Sympli, property settlement uses RTGS — the exact moment that settlement is confirmed in RITS, the property legally transfers. This is T+0, gross, final settlement. Why? Property transactions are too large and legally significant for batch/net settlement — you need irrevocable certainty that funds moved before title transfers.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+Settlement timing is a product design constraint. If you're building a merchant payout product, do you pay T+0, T+1, T+2? Earlier payout = better merchant experience but you bear settlement risk (what if the underlying card transaction is reversed?). Stripe's "instant payout" product charges a fee for T+0 payout precisely because they absorb this risk. This is a real PM tradeoff you should be able to articulate.
+
+## 🔑 Key Terms
+**Clearing** — process of calculating obligations between parties before settlement
+**Settlement** — actual transfer of funds finalising a payment
+**T+0, T+1, T+2** — settlement timing (T = trade date; +1 = next business day)
+**Netting** — offsetting obligations to reduce settlement amounts (e.g. bilateral or multilateral)
+**Settlement finality** — point at which payment is irrevocable; RTGS provides immediate finality
+**Float** — funds in transit between clearing and settlement; earns interest for the holder
+
+## ❓ Test Yourself
+Q: Why do merchants sometimes wait T+2 for card payments when the consumer sees instant authorisation?
+A: Authorisation is just a reservation — it confirms the funds exist. Actual settlement (moving money between banks) happens in batch overnight. Merchants receive funds after the acquirer's settlement cycle completes, typically T+1 or T+2. Instant payout products bridge this gap (for a fee).
+
+Q: What is a "failed settlement" and what happens?
+A: If a participant can't fund their net position at settlement time, the entire day's transactions may need to be unwound. This is catastrophic systemic risk. RTGS avoids this by settling each payment immediately — if funds aren't there, the payment fails immediately rather than contaminating a batch.`,
+
+"cross-border": `## 🧠 Core Concept
+Cross-border payments are expensive and slow because the global financial system was built around domestic rails connected by chains of correspondent banks. Each intermediary charges fees and takes time. The fintech revolution in cross-border (Wise, Airwallex, Ripple) is fundamentally about bypassing or shortcutting the correspondent banking chain.
+
+## 🗺️ Visual Diagram
+\`\`\`
+TRADITIONAL SWIFT TRANSFER: Sydney → Tokyo
+─────────────────────────────────────────────
+Sender (AU)
+   ↓ AUD
+ANZ Bank (AU)
+   ↓ SWIFT message + USD (often USD-denominated)
+Correspondent Bank in US
+(e.g. JP Morgan NYC)
+   ↓ SWIFT message
+Correspondent Bank in Japan
+(e.g. Bank of Tokyo)
+   ↓ JPY
+Recipient (JP)
+
+Cost: 3-5% total fees
+Time: 1-5 business days
+FX: Often done at correspondent's rate (opaque)
+
+AIRWALLEX / WISE MODEL:
+─────────────────────────────────────────────
+Sender (AU) ──AUD──► Airwallex AU account
+                     (receives via NPP/BECS)
+                           ↓
+                     Internal FX booking
+                     (real exchange rate)
+                           ↓
+                     Airwallex JP account
+                     ──JPY──► Recipient (JP)
+                     (pays via Zengin local rail)
+
+Cost: 0.5-1.5%  Time: Same day  FX: Transparent
+\`\`\`
+
+## ⚙️ How It Works
+1. Traditional: payment instruction travels via SWIFT through 2-4 correspondent banks
+2. Each correspondent deducts their fee before forwarding
+3. FX conversion happens at each correspondent's discretion (opaque mark-up)
+4. Fintech model: "collect locally, pay locally" — hold prefunded accounts in each country
+5. FX booked internally at real interbank rate + transparent spread
+6. Local rails used for final delivery (NPP in AU, Faster Payments in UK, Zengin in JP)
+7. No correspondent hops = lower cost, faster, transparent
+
+## 🌍 Real-World Example
+This is literally Airwallex's core business. The interview question "why is Airwallex better than a bank for international payments?" is answered entirely by this diagram. Also: Wise's model is almost identical architecturally — the difference is B2C focus (Wise) vs B2B/SME focus (Airwallex).
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+If you join Airwallex as a PM, every product decision touches this model. FX pricing strategy (how wide is the spread?), speed tiers (instant vs same-day), funding methods (card, bank transfer, wallet) — all sit on top of this rails architecture. Understanding it deeply also helps you understand the regulatory challenge: holding funds in 50+ jurisdictions requires 50+ sets of regulatory compliance.
+
+## 🔑 Key Terms
+**Correspondent banking** — network of bilateral agreements between banks to process international payments
+**Nostro account** — an account a bank holds in a foreign country in that country's currency (Airwallex's model)
+**Vostro account** — the foreign bank's view of that same account ("your money at us")
+**FX spread** — difference between buy and sell rate; source of profit for FX providers
+**Remittance** — sending money to family in another country; high volume, small amounts
+**De-risking** — when banks terminate correspondent relationships with smaller/higher-risk banks due to compliance cost
+
+## ❓ Test Yourself
+Q: Why can't small banks in developing countries access global payments cheaply?
+A: Correspondent banks have been "de-risking" — closing relationships with smaller or riskier banks because compliance costs (AML screening) exceed revenue. This cuts off communities from affordable international payments — one reason crypto remittance grew in parts of Africa and Latin America.
+
+Q: How does Airwallex's FX model differ from a bank's?
+A: Banks use multi-hop correspondent chains where each party takes an opaque FX margin. Airwallex books FX internally at the real interbank rate and charges a transparent, smaller spread (typically 0.5-1%). They can do this because they manage their own FX exposure centrally rather than relying on correspondents.`,
+
+"open-banking": `## 🧠 Core Concept
+Open Banking is the regulatory mandate for banks to share customer financial data with licensed third parties via APIs, with customer consent. PSD2 (EU) and the Consumer Data Right (CDR, Australia) are the frameworks. It enables two types of players: AISPs (read account data) and PISPs (initiate payments). The goal is to break bank data monopolies and drive competition.
+
+## 🗺️ Visual Diagram
+\`\`\`
+OPEN BANKING ECOSYSTEM
+─────────────────────────────────────────────
+Customer grants consent
+        │
+        ▼
+┌──────────────────────────────────────────┐
+│             BANK (Data Holder)           │
+│  Current account, savings, mortgages     │
+│  Exposes data via standardised APIs      │
+└──────────────────────────────────────────┘
+        │  API (with consent token)
+        ▼
+┌──────────────────────────────────────────┐
+│         THIRD PARTY (TPP)                │
+├──────────────────┬───────────────────────┤
+│ AISP             │ PISP                  │
+│ (Data reader)    │ (Payment initiator)   │
+├──────────────────┼───────────────────────┤
+│ Budget apps      │ Pay by bank           │
+│ Credit scoring   │ (bypass card rails)   │
+│ Mortgage brokers │ A2A payments          │
+│ Accounting tools │ Direct debits         │
+└──────────────────┴───────────────────────┘
+
+CONSENT FRAMEWORK:
+Customer → grants scope + duration → can revoke anytime
+\`\`\`
+
+## ⚙️ How It Works
+1. Customer authenticates with their bank, consents to share data with a TPP
+2. Bank issues access token to TPP (OAuth 2.0 standard)
+3. AISP uses token to read account data (balances, transactions, standing orders)
+4. PISP uses token to initiate a payment directly from the bank account
+5. Payment via PISP bypasses card networks — no interchange, lower cost for merchants
+6. AU Consumer Data Right (CDR): bank data open since 2020; energy data added; other sectors coming
+7. Strong Customer Authentication (SCA): PSD2 requires 2-factor auth for all online payments > €30
+
+## 🌍 Real-World Example
+Airwallex uses open banking for account verification (confirming a customer's bank account before sending funds) and for cash management integrations (customers can see all their bank balances in one dashboard). Competitors like Basiq (AU) provide the data aggregation layer underneath.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+Open Banking enables two key fintech strategies: (1) Data strategy — use transaction history for better underwriting, personalisation, financial insights; (2) Payments strategy — bypass card rails with "Pay by Bank" / PISP, reducing MDR to zero for merchants. These are real product opportunities. If asked "how would you grow Airwallex's SME product?" — Open Banking data for onboarding and credit assessment is a strong answer.
+
+## 🔑 Key Terms
+**CDR (Consumer Data Right)** — Australia's open banking framework; customer right to share their data
+**AISP (Account Information Service Provider)** — reads account data with consent (e.g. Mint, MoneyBrilliant)
+**PISP (Payment Initiation Service Provider)** — initiates payments from customer's bank with consent
+**SCA (Strong Customer Authentication)** — PSD2 requirement for 2FA on online payments
+**PSD2** — EU's open banking directive enabling TPPs and mandating SCA
+**Screen scraping** — old method of TPPs logging into bank portals as the user; replaced by APIs
+
+## ❓ Test Yourself
+Q: Why would a merchant prefer "Pay by Bank" over card payments?
+A: No interchange fee (saving 1-2%+ MDR), funds arrive faster, no chargeback risk (push payments are harder to reverse). Downside: less consumer protection, less familiar, no rewards points for customer.
+
+Q: What's the biggest challenge for Open Banking adoption in Australia?
+A: Consumer awareness and trust. Banks have limited incentive to promote competitors' services using their APIs. CDR uptake has been slower than UK Open Banking because the consent journey is complex and customers don't understand the value. This is a UX and education problem as much as a technical one.`,
+
+"aml-kyc": `## 🧠 Core Concept
+AML (Anti-Money Laundering) is the set of laws and procedures preventing criminals from disguising illegal proceeds as legitimate income. KYC (Know Your Customer) is the customer identification process at the heart of AML. Every financial institution is legally required to verify who their customers are and monitor what they do — failure results in massive fines and criminal liability for executives.
+
+## 🗺️ Visual Diagram
+\`\`\`
+AML PROGRAMME COMPONENTS
+─────────────────────────────────────────────
+┌─────────────────────────────────────────┐
+│              AML PROGRAMME              │
+├─────────────────────────────────────────┤
+│ 1. KYC / CDD (Customer Due Diligence)  │
+│    Identity → Address → Risk Rating     │
+│                                         │
+│ 2. Transaction Monitoring              │
+│    Rules + ML → Alerts → Investigation │
+│                                         │
+│ 3. Sanctions Screening                 │
+│    Every customer + transaction vs      │
+│    OFAC SDN, UN, AU sanctions lists    │
+│                                         │
+│ 4. SAR/STR Reporting                   │
+│    File with AUSTRAC if suspicious      │
+│                                         │
+│ 5. Record Keeping                       │
+│    7 years minimum                      │
+│                                         │
+│ 6. Training & Culture                  │
+│    All staff, annually minimum          │
+└─────────────────────────────────────────┘
+
+CUSTOMER RISK RATING:
+Low risk ──────────────────── High risk
+  │                               │
+Individual,              PEP, cash business,
+domestic,                high-risk jurisdiction,
+known income             complex structure
+  │                               │
+Simple CDD              Enhanced Due Diligence
+\`\`\`
+
+## ⚙️ How It Works
+1. Onboarding: verify identity (ID document + facial biometric), address, source of funds for high-risk
+2. Assign risk rating: low/medium/high based on customer type, country, business type
+3. Ongoing monitoring: transaction monitoring system flags unusual activity
+4. Alert investigation: compliance team reviews flagged transactions
+5. SAR decision: if suspicious activity confirmed, file SAR with AUSTRAC (can't tell customer)
+6. Periodic review: high-risk customers reviewed more frequently (e.g. annually)
+7. FATF assessment: countries are rated; "grey list" = enhanced scrutiny required for that country's customers
+
+## 🌍 Real-World Example
+AUSTRAC fined Westpac $1.3 billion in 2020 — the largest corporate penalty in AU history — for 23 million AML violations, including failure to report transactions linked to child exploitation. This is why AML is not a "nice to have." Airwallex, as a remittance provider, faces AUSTRAC reporting obligations for cross-border transfers.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+For Wise and compliance-heavy PM roles, AML is central to the product. As a PM you're making decisions that directly affect AML efficacy: onboarding friction (more verification = less fraud but worse conversion), transaction limits (higher limits = more utility but more risk), market expansion (entering a higher-risk jurisdiction = enhanced compliance cost). Every product decision has an AML dimension.
+
+## 🔑 Key Terms
+**AML (Anti-Money Laundering)** — laws and procedures preventing illegal funds being legitimised
+**KYC (Know Your Customer)** — identity verification process at onboarding and ongoing
+**CDD (Customer Due Diligence)** — collecting and verifying customer information to assess risk
+**SAR (Suspicious Activity Report)** — mandatory report to AUSTRAC when suspicious activity detected
+**FATF (Financial Action Task Force)** — sets global AML standards; grey/black lists high-risk countries
+**AUSTRAC** — Australia's AML/CTF regulator and financial intelligence unit
+**Tipping off** — illegal act of informing a customer that a SAR has been filed about them
+
+## ❓ Test Yourself
+Q: Why can't you tell a customer you've filed a SAR about them?
+A: "Tipping off" is a criminal offence. If suspects know a SAR has been filed, they may destroy evidence or move funds. The SAR is a confidential intelligence report to help authorities investigate. The customer must not know it exists.
+
+Q: What's the tension between good KYC and good UX at a fintech?
+A: More verification = better AML but worse conversion. Asking for utility bills, source of funds, selfies with ID, and business documents scares away legitimate customers. The PM challenge is designing verification flows that are thorough enough to satisfy compliance but smooth enough that good customers complete them. Risk-based approach: light touch for low-risk, deep checks for high-risk.`,
+
+"pci-dss": `## 🧠 Core Concept
+PCI-DSS (Payment Card Industry Data Security Standard) is the security standard all organisations handling card data must comply with. Set by the PCI Security Standards Council (founded by Visa, Mastercard, Amex, Discover, JCB), it has 12 requirements organised around building and maintaining a secure network, protecting card data, and monitoring/testing systems.
+
+## 🗺️ Visual Diagram
+\`\`\`
+PCI-DSS COMPLIANCE LEVELS
+─────────────────────────────────────────────
+Level 1: >6M transactions/year
+         Annual QSA (Qualified Security Assessor) audit
+         Quarterly network scans
+
+Level 2: 1-6M transactions/year
+         Annual Self-Assessment Questionnaire (SAQ)
+         Quarterly scans
+
+Level 3: 20K-1M e-commerce transactions/year
+         SAQ + quarterly scans
+
+Level 4: <20K e-commerce or <1M total
+         SAQ (may not need quarterly scans)
+
+12 PCI-DSS REQUIREMENTS:
+┌────────────────────────────────────────┐
+│ BUILD & MAINTAIN SECURE NETWORK       │
+│  1. Firewall config                    │
+│  2. No vendor defaults                 │
+├────────────────────────────────────────┤
+│ PROTECT CARDHOLDER DATA               │
+│  3. Stored data protection            │
+│  4. Encrypted transmission            │
+├────────────────────────────────────────┤
+│ VULNERABILITY MANAGEMENT              │
+│  5. Antivirus                          │
+│  6. Secure systems/apps               │
+├────────────────────────────────────────┤
+│ STRONG ACCESS CONTROL                 │
+│  7. Restrict data access              │
+│  8. Unique IDs per user               │
+│  9. Physical access controls          │
+├────────────────────────────────────────┤
+│ MONITOR & TEST                        │
+│ 10. Track/monitor access              │
+│ 11. Test security systems             │
+├────────────────────────────────────────┤
+│ INFORMATION SECURITY POLICY           │
+│ 12. Maintain security policy          │
+└────────────────────────────────────────┘
+\`\`\`
+
+## ⚙️ How It Works
+1. Determine scope: which systems store, process, or transmit cardholder data (CHD)?
+2. Reduce scope: tokenise card data so fewer systems touch real PANs = smaller compliance scope
+3. Implement all 12 requirements for in-scope systems
+4. Annual assessment: SAQ (self-certify) or QSA audit depending on level
+5. Quarterly ASV scans: Approved Scanning Vendor checks for external vulnerabilities
+6. Maintain: compliance is ongoing, not a one-time achievement
+7. Breach consequences: fines from card networks, loss of card acceptance, mandatory forensic audit
+
+## 🌍 Real-World Example
+Sympli processed property settlement payments including mortgagee disbursements. Card data wasn't core to Sympli (it's bank-to-bank settlement), but any payment platform accepting cards needs PCI compliance. Tokenisation is the most powerful scope reduction tool — Stripe handles PCI compliance for merchants by tokenising card data before it touches the merchant's servers.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+As a payments PM, you'll constantly face PCI scope questions. "Can we store the CVV?" (No — PCI prohibits storing CVV post-authorisation). "Can we log the full PAN in our database?" (No). "Can we reduce our PCI audit cost?" (Yes — use tokenisation to reduce scope). The principle: never touch raw card data if you don't have to. Your architecture decisions directly determine PCI burden.
+
+## 🔑 Key Terms
+**PCI-DSS** — security standard for all organisations handling card payment data
+**CHD (Cardholder Data)** — PAN, name, expiry date, service code — must be protected
+**SAQ (Self-Assessment Questionnaire)** — self-certification of PCI compliance for lower volumes
+**QSA (Qualified Security Assessor)** — certified auditor for Level 1 PCI assessments
+**Scope** — systems and processes that store, process, or transmit CHD — reduce this aggressively
+**Tokenisation** — replacing PAN with token to reduce PCI scope (token is useless if stolen)
+
+## ❓ Test Yourself
+Q: Why is storing CVV/CVC prohibited even after authorisation?
+A: CVV is a fraud prevention measure — it proves the physical card is present (card-not-present transactions). If CVV is stored, fraudsters who obtain it can make unauthorised transactions. PCI prohibits storage to ensure CVV remains a one-time verification, not a reusable secret.
+
+Q: How does using Stripe reduce a merchant's PCI burden?
+A: Stripe.js/Stripe Elements capture card data directly in Stripe's iframes. The raw PAN never touches the merchant's servers — only a Stripe token does. This means the merchant's systems are outside PCI scope for CHD storage/transmission. They still need to meet basic requirements but avoid the most burdensome ones.`,
+
+"fraud": `## 🧠 Core Concept
+Payment fraud is the use of deception to obtain money through the financial system. There are two major categories: card fraud (unauthorised use of card credentials) and authorised push payment (APP) fraud (tricking victims into willingly sending money). Chargebacks are the dispute mechanism for card fraud — but they create their own abuse problem ("friendly fraud").
+
+## 🗺️ Visual Diagram
+\`\`\`
+FRAUD TYPES MAP
+─────────────────────────────────────────────
+CARD FRAUD (unauthorised)
+├── Card-present: skimming, counterfeit
+├── Card-not-present (CNP): stolen details used online
+├── Account takeover (ATO): attacker takes control of account
+└── BIN attack: testing stolen card numbers in bulk
+
+APP FRAUD (authorised — victim sends willingly)
+├── Invoice fraud: fake invoice to business
+├── Romance scam: build fake relationship, request money
+├── Impersonation: pretend to be bank/HMRC/police
+└── Investment fraud: fake high-return schemes
+
+CHARGEBACK DISPUTE FLOW
+Cardholder claims fraud
+        ↓
+Issuer raises chargeback → debits acquirer
+        ↓
+Acquirer notifies merchant → debits their account
+        ↓
+Merchant can:
+  ├── Accept (lose $)
+  └── Dispute with evidence
+              ↓
+        Arbitration (card network decides)
+
+FRIENDLY FRAUD: Cardholder DID authorise but
+claims they didn't → merchant loses twice
+\`\`\`
+
+## ⚙️ How It Works
+1. CNP fraud: stolen card details used for online purchase without physical card
+2. 3DS adds authentication step — reduces CNP fraud but adds checkout friction
+3. Fraud scoring: ML model scores every transaction (device, IP, behaviour, amount, merchant)
+4. Card network (Visa/MC) chargeback rules: specific reason codes, time limits, documentation required
+5. Friendly fraud: legitimate customer disputes valid transaction to get product + refund
+6. Chargeback ratio: above 1% of transactions = card network may terminate merchant's acceptance
+
+## 🌍 Real-World Example
+APP fraud is AU's fastest-growing fraud category — Australians lost $2.74 billion to scams in 2023 (ACCC Scamwatch). Airwallex must screen outbound transfers for mule account patterns (is the recipient a recently opened account receiving many payments from multiple sources?). UK now mandates APP fraud reimbursement — AU is following.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+Fraud is a product problem, not just a compliance problem. The tradeoff: more fraud prevention = more friction = worse conversion. 3DS reduces CNP fraud but increases checkout abandonment by ~20%. As a PM you set the fraud tolerance — accepting some fraud to preserve UX is a deliberate product decision, not a failure. The question is: "what's our fraud loss budget, and what UX cost are we willing to pay to hit it?"
+
+## 🔑 Key Terms
+**CNP (Card-Not-Present) fraud** — using stolen card details for online purchases without the physical card
+**APP fraud (Authorised Push Payment)** — victim is tricked into willingly authorising a payment
+**Chargeback** — reversal of a card transaction initiated by the cardholder via their issuer
+**Friendly fraud** — legitimate cardholder falsely claims non-receipt or fraud to get refund
+**3DS (3D Secure)** — authentication step for online card payments to verify cardholder
+**Fraud score** — ML-generated risk score per transaction (0-100, higher = riskier)
+
+## ❓ Test Yourself
+Q: Why is APP fraud harder to remedy than card fraud for victims?
+A: Card fraud involves unauthorised use — the bank reverses it. APP fraud involves the victim authorising the payment. Traditional payment rules don't cover "you made a mistake." New UK rules mandate reimbursement from sending and receiving banks — shifting liability to incentivise better detection. Australia is moving in this direction.
+
+Q: What is a "mule account" and how do fintechs detect them?
+A: Mule accounts are used to receive and quickly forward fraud proceeds (making tracing harder). Detection signals: account opened recently, unusual transaction pattern (many inbound, all forwarded out quickly), geographic anomalies, multiple unrelated senders. Fintechs screen outbound payees against mule network databases.`,
+
+"regulations": `## 🧠 Core Concept
+Financial regulation is divided between prudential regulators (who ensure institutions don't fail) and conduct regulators (who ensure institutions treat customers fairly). Each of Mo's target markets — Australia, Singapore, Dubai, Tokyo — has distinct regulatory bodies, and understanding who does what in each market is a key signal of fintech market maturity.
+
+## 🗺️ Visual Diagram
+\`\`\`
+REGULATORY MAP — MO'S TARGET MARKETS
+─────────────────────────────────────────────
+AUSTRALIA
+├── APRA: banks, insurance, super (prudential)
+├── ASIC: markets, conduct, consumer protection
+├── RBA: monetary policy, payments oversight
+└── AUSTRAC: AML/CTF reporting
+
+SINGAPORE
+├── MAS: integrated regulator (central bank +
+│        prudential + conduct + AML)
+└── Payment Services Act (PSA): fintech licensing
+
+DUBAI (DIFC)
+├── DFSA: financial services in DIFC
+├── CBUAE: UAE banking system (outside DIFC)
+└── VARA: virtual/crypto assets
+
+JAPAN
+├── FSA (Financial Services Agency): banking,
+│       securities, insurance
+└── JFSA + Bank of Japan: payments oversight
+
+KEY LICENCES FOR FINTECHS
+┌──────────────────────────────────────────┐
+│ AU: AFSL, ADI (banking), AFCA (disputes) │
+│ SG: MPI licence (Major/Standard)         │
+│ UK: EMI licence (FCA)                    │
+│ EU: PSD2 TPP / EMI licence              │
+└──────────────────────────────────────────┘
+\`\`\`
+
+## ⚙️ How It Works
+1. Prudential regulation: set capital adequacy (Basel III), liquidity ratios, stress testing
+2. Conduct regulation: fair treatment, disclosure, complaints handling (AFCA in AU)
+3. Licensing: fintechs choose appropriate licence for their activities — more activities = more licences
+4. Regulatory arbitrage: some fintechs deliberately choose lighter-touch jurisdictions (Singapore, Dubai)
+5. Passporting: EU allows one licence to operate across all EU states (ended for UK post-Brexit)
+6. Regulatory sandbox: MAS, ASIC offer innovation sandboxes — test products without full licence
+
+## 🌍 Real-World Example
+Airwallex holds licences in 50+ jurisdictions. In AU: AFSL. In EU: EMI licence. In SG: MPI licence. Each new market requires navigating local regulatory frameworks — this is a real product constraint. "Can we launch [feature] in Dubai?" depends on DFSA rules, not just product readiness.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+Regulatory awareness is a senior PM differentiator. Junior PMs think about features; senior PMs think about regulatory feasibility. For your Dubai market focus: DFSA in DIFC is actually a very innovation-friendly regulator with a sandbox. For Singapore: MAS is the gold standard — getting MAS-regulated is a trust signal globally. Mentioning these shows you've done your homework.
+
+## 🔑 Key Terms
+**APRA** — Australian Prudential Regulation Authority; regulates banks, insurance, super
+**ASIC** — Australian Securities and Investments Commission; conduct + markets regulator
+**MAS** — Monetary Authority of Singapore; integrated central bank + financial regulator
+**DFSA** — Dubai Financial Services Authority; regulates DIFC financial services
+**AFSL (Australian Financial Services Licence)** — required to provide financial services in AU
+**Basel III** — international bank capital adequacy framework; sets minimum capital ratios
+
+## ❓ Test Yourself
+Q: Why do companies choose to set up in DIFC (Dubai) rather than mainland UAE?
+A: DIFC operates under English common law (vs UAE civil law), has its own courts, and offers a DFSA regulatory framework that's internationally recognised. For fintechs, DIFC provides regulatory certainty, international credibility, and access to GCC markets. Strong fit for Mo's MENA background.
+
+Q: What is a regulatory sandbox and why does it matter for fintech PMs?
+A: A sandbox allows fintechs to test innovative products with real customers under a limited regulatory exemption, before obtaining full licences. MAS's sandbox is world-leading. It lets a PM launch a product, prove the model, and gather evidence for full licensing — dramatically reducing time-to-market.`,
+
+"data-privacy": `## 🧠 Core Concept
+Financial institutions handle the most sensitive personal data imaginable — income, spending patterns, debts, assets. Data privacy laws regulate how this data is collected, stored, shared, and deleted. For fintechs operating globally, navigating multiple overlapping frameworks (GDPR, AU Privacy Act, PDPA) is a constant product and engineering challenge.
+
+## 🗺️ Visual Diagram
+\`\`\`
+DATA PRIVACY FRAMEWORKS
+─────────────────────────────────────────────
+GDPR (EU/EEA — affects AU fintechs with EU users)
+├── Lawful basis required (consent, contract, legitimate interest)
+├── Right to access, correct, delete, port
+├── 72-hour breach notification
+├── Data Protection Officer required (large processors)
+└── Fines: up to 4% global revenue or €20M
+
+AU PRIVACY ACT (APP Entities >$3M revenue)
+├── 13 Australian Privacy Principles (APPs)
+├── Notifiable Data Breach (NDB) scheme
+├── CDR: Consumer Data Right (open banking data)
+└── 2024 reform: closer to GDPR, new penalties
+
+PDPA SINGAPORE
+├── Similar to GDPR, consent-based
+└── PDPC enforcement; max SGD $1M (rising)
+
+CORE PRINCIPLES (all frameworks)
+┌───────────────────────────────────────────┐
+│ Purpose limitation: use data only for     │
+│ stated purpose                            │
+│ Data minimisation: collect only what      │
+│ you need                                  │
+│ Storage limitation: don't keep forever    │
+│ Security: appropriate technical measures  │
+└───────────────────────────────────────────┘
+\`\`\`
+
+## ⚙️ How It Works
+1. Lawful basis: must have a legal reason to process data (GDPR: 6 lawful bases)
+2. Privacy by design: build privacy into the product from day one, not bolted on
+3. Consent management: granular, withdrawable consent; can't bundle into T&Cs
+4. Data breach: if breached, notify regulator (72h GDPR) and affected individuals
+5. Data residency: some jurisdictions require data to stay in-country (China, Russia, some MENA)
+6. Third-party risk: if your vendor is breached, you're still liable for your customers' data
+
+## 🌍 Real-World Example
+Airwallex must comply with privacy laws in every market they operate. Critically: EU customer data cannot be transferred to countries without "adequate" data protection (GDPR Chapter V). AU reformed its Privacy Act in 2024, increasing fines to the greater of $50M, 3x gain, or 30% of turnover — finally approaching GDPR severity.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+Privacy is a product constraint AND a product feature. Privacy by design means involving legal/compliance in architecture decisions before coding starts — "can we store this field?" is a PM question. Privacy as a feature: DuckDuckGo, ProtonMail, and Apple have built entire brand positions on privacy. For fintech, customers increasingly care about what you do with their transaction data.
+
+## 🔑 Key Terms
+**GDPR** — EU General Data Protection Regulation; world's strictest privacy law
+**APP (Australian Privacy Principles)** — 13 principles governing personal data in AU
+**NDB scheme** — Notifiable Data Breaches; mandatory breach reporting in AU
+**Data residency** — requirement to store data within specific geographic boundaries
+**Privacy by design** — embedding privacy protections into products from inception
+**Right to erasure ("right to be forgotten")** — GDPR right to have data deleted
+
+## ❓ Test Yourself
+Q: What's the tension between AML record-keeping requirements and GDPR "right to erasure"?
+A: AML requires keeping records for 5-7 years minimum. GDPR allows deletion requests. Financial institutions can refuse erasure when retention is required by law — AML regulations override the individual's deletion request. PMs must understand this conflict when building data retention systems.
+
+Q: What is "data minimisation" and why is it strategically valuable?
+A: Only collecting data you actually need. It reduces breach risk, compliance burden, and storage costs. But it also means you can tell customers "we only collect X, Y, Z" — a competitive privacy advantage. For fintechs: only storing the fields needed for AML/KYC, not building surveillance profiles.`,
+
+"money-laundering": `## 🧠 Core Concept
+Money laundering is the process of making illegally obtained money appear legitimate. It follows three stages: Placement (getting dirty money into the financial system), Layering (obscuring the trail through complex transactions), and Integration (withdrawing clean-looking money). Every AML/CFT framework is designed to detect and disrupt these three stages.
+
+## 🗺️ Visual Diagram
+\`\`\`
+THE 3-STAGE MONEY LAUNDERING MODEL
+─────────────────────────────────────────────
+STAGE 1: PLACEMENT
+Criminal has $1M cash (drug proceeds)
+   ↓
+Options:
+├── Smurfing: deposit <$10K in many accounts
+│   (avoids CTR threshold)
+├── Cash-intensive business: mix with
+│   restaurant/car wash revenue
+└── Funnel accounts: collect from many
+    sources, wire out immediately
+
+STAGE 2: LAYERING
+Placed funds now in banking system
+   ↓
+Obscure the trail:
+├── Wire transfers through 5+ countries
+├── Convert to crypto → mix → reconvert
+├── Shell companies: A→B→C→D (all controlled)
+├── Trade-based laundering: over/under invoice
+│   goods to move value across borders
+└── Real estate: buy/sell quickly
+
+STAGE 3: INTEGRATION
+"Clean" money re-enters economy
+   ↓
+├── Buy luxury goods/real estate
+├── Invest in legitimate businesses
+├── Receive "loans" from shell companies
+└── Receive "consulting fees" from own company
+
+Predicate offence → Placement → Layering
+→ Integration → "Legitimate" wealth
+\`\`\`
+
+## ⚙️ How It Works
+1. Predicate offence: crime generating the illegal funds (drug trafficking, fraud, corruption)
+2. Placement is most vulnerable — cash is bulky, suspicious deposits trigger CTR
+3. Layering creates distance between funds and their origin — complexity is the goal
+4. Trade-based laundering: hardest to detect; uses over/undervalued invoices across borders
+5. Crypto adds a layer of pseudonymity — but blockchain is actually traceable with analytics tools
+6. Integration: once funds appear legitimate, they're very hard to identify and seize
+
+## 🌍 Real-World Example
+Westpac's $1.3B fine: 23 million AML violations, many from a payments platform that was being used to send small cross-border transfers to Southeast Asian countries linked to child exploitation. Classic layering pattern — many small payments to obscure total. The fintech enablement angle: fast, low-friction payment platforms can be weaponised for layering if not properly monitored.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+This is core Wise interview territory. Wise must prevent their platform from being used for all three stages. As a PM: your onboarding friction, transaction limits, and monitoring rules are your primary defences. "How would you prevent your payment product from being used for money laundering?" — walk through each stage and how your product features address it. This is a real PM interview question at compliance-focused fintechs.
+
+## 🔑 Key Terms
+**Predicate offence** — the underlying crime that generates funds to be laundered
+**Smurfing (structuring)** — breaking large cash deposits into smaller amounts to avoid reporting thresholds
+**Shell company** — legal entity with no real business activity; used to obscure beneficial ownership
+**Trade-based money laundering (TBML)** — using import/export transactions with manipulated values to move value
+**Layering** — using complex transaction chains to obscure money trail
+**Beneficial ownership** — real person(s) who ultimately own and control an entity
+
+## ❓ Test Yourself
+Q: Why is the Placement stage most vulnerable and how should a fintech defend against it?
+A: Placement requires introducing physical cash into the system — the riskiest moment. Defence: robust cash acceptance limits, CTR filing for >$10K, monitoring for structured deposits (many deposits just below threshold), and geography/velocity rules at onboarding. A digital fintech with no cash acceptance eliminates most placement risk.
+
+Q: How is crypto both a money laundering risk and a tool for detecting it?
+A: Risk: pseudonymous addresses, cross-chain bridges, mixing services can obscure origins. But: every transaction is on a public ledger. Chainalysis and Elliptic use blockchain analytics to trace flows, identify mixers, and flag suspicious wallets. Many high-profile crypto laundering cases have been cracked by blockchain analysis — the ledger is permanent evidence.`,
+
+"terrorist-financing": `## 🧠 Core Concept
+Terrorist financing (TF) is fundamentally different from money laundering: ML makes dirty money look clean; TF often makes clean money go to dirty purposes. Small amounts (a few thousand dollars) can fund major attacks. This makes TF harder to detect — transaction sizes are normal, sources may be legitimate. Sanctions screening is the primary real-time defence.
+
+## 🗺️ Visual Diagram
+\`\`\`
+SANCTIONS SCREENING ARCHITECTURE
+─────────────────────────────────────────────
+SCREENING LISTS (check ALL of these):
+├── OFAC SDN (US — extraterritorial reach)
+├── UN Consolidated Sanctions List
+├── AU DFAT Autonomous Sanctions
+├── EU Consolidated List
+├── UK HM Treasury (post-Brexit own list)
+└── MAS Singapore, CBUAE Dubai...
+
+WHEN TO SCREEN:
+┌─────────────────────────────────────────┐
+│ Onboarding: screen customer name/DoB   │
+│ Transactions: screen sender + recipient │
+│ Ongoing: re-screen when lists update   │
+│ Trigger events: change of name/address │
+└─────────────────────────────────────────┘
+
+SCREENING MATCH TYPES:
+Exact match → Block + freeze + report
+Fuzzy match → Alert → Human review
+  ├── Same name (e.g. "Mohamed Ahmed")
+  ├── Spelling variations
+  └── Transliteration differences
+
+FALSE POSITIVE RATE: 99%+ of alerts
+→ Critical for fintechs to tune carefully
+\`\`\`
+
+## ⚙️ How It Works
+1. Every customer name is screened against sanctions lists at onboarding and continuously
+2. Every payment sender and recipient screened in real-time before processing
+3. Fuzzy matching: handle transliterations (Arabic names in Latin script) — huge false positive problem
+4. OFAC SDN: US list with extraterritorial reach — non-US companies using USD or US correspondent banks must comply
+5. Designated Person: once someone is on a list, assets frozen, transactions blocked, must report to authority
+6. Proliferation financing: funding WMD programmes — separate concern but same screening infrastructure
+
+## 🌍 Real-World Example
+Airwallex processes cross-border payments to 150+ countries. A payment to someone in Iran, North Korea, or Myanmar triggers OFAC screening regardless of whether Airwallex is a US company — because they process USD and use US correspondent banks. This is extraterritoriality in practice. Getting a false positive for a common Middle Eastern name is a real daily operational challenge.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+For Wise (the role that prompted this topic), sanctions screening is a core product infrastructure. PM decisions: what screening vendor to use (Refinitiv World-Check, LSEG, Dow Jones), what fuzzy match threshold to set (lower = more false positives = more manual reviews = cost; higher = risk of missing real matches), and how to design the "alert → review → decision → re-process payment" workflow. These are real product design problems.
+
+## 🔑 Key Terms
+**Sanctions** — government-imposed restrictions on transactions with specific countries, entities, or individuals
+**OFAC SDN (Specially Designated Nationals)** — US Treasury list; blocked persons/entities; extraterritorial
+**Fuzzy matching** — approximate string matching to catch name variations and transliterations
+**Proliferation financing (PF)** — financing weapons of mass destruction programmes
+**Designated person** — individual/entity on a sanctions list; transactions must be blocked
+**Extraterritoriality** — US (and EU) sanctions apply to non-US entities using US dollars or US financial infrastructure
+
+## ❓ Test Yourself
+Q: Why do sanctions create so many false positives and how do fintechs manage them?
+A: Sanctions lists contain relatively few entries; common names generate thousands of false positive matches. Fintechs manage this by: (1) using date of birth/nationality to narrow matches, (2) setting fuzzy match thresholds carefully, (3) building efficient human review queues with context, (4) creating "cleared entity" lists for repeatedly cleared customers.
+
+Q: What's the difference between an OFAC and UN sanctions list?
+A: UN lists are internationally agreed (Security Council resolutions) — countries that are UN members are obligated to implement them. OFAC is US-only but has extraterritorial reach — non-US entities using USD or US banks must comply. EU and UK maintain their own lists (diverged post-Brexit). A fintech must screen against all relevant lists for every jurisdiction they operate in.`,
+
+"transaction-monitoring": `## 🧠 Core Concept
+Transaction Monitoring (TM) is the automated surveillance of customer transactions to detect suspicious patterns. It's the core AML detection layer — the difference between a SAR being filed and criminal activity going undetected. Modern TM systems use a combination of rule-based detection (known typologies) and ML models (anomaly detection). The biggest challenge: 99%+ of alerts are false positives.
+
+## 🗺️ Visual Diagram
+\`\`\`
+TRANSACTION MONITORING SYSTEM
+─────────────────────────────────────────────
+TRANSACTION EVENT
+        ↓
+┌───────────────────────────────────────────┐
+│           RULE ENGINE                     │
+│  Rule 1: Amount > $50K                   │
+│  Rule 2: >10 transactions in 24h         │
+│  Rule 3: New account, large immediate    │
+│          outbound transfer               │
+│  Rule 4: Transaction to high-risk        │
+│          jurisdiction                    │
+│  Rule 5: Velocity spike vs baseline      │
+└───────────────────────────────────────────┘
+        ↓ (also)
+┌───────────────────────────────────────────┐
+│           ML MODEL                        │
+│  Behavioural baseline per customer       │
+│  Anomaly detection (this is unusual)     │
+│  Network analysis (connected accounts)   │
+│  Risk score output: 0-100                │
+└───────────────────────────────────────────┘
+        ↓
+     ALERT QUEUE
+    (99% false positive)
+        ↓
+  ANALYST REVIEW
+  ├── Close (false positive)
+  └── Escalate → SAR/STR filed with AUSTRAC
+        ↓
+   ONGOING MONITORING
+   Customer risk re-rating
+\`\`\`
+
+## ⚙️ How It Works
+1. Rules fire on specific conditions (amount thresholds, frequency, jurisdiction)
+2. ML models build behavioural baseline per customer, flag deviations
+3. Alert queue: compliance analysts review, investigate, decide
+4. Key metric: Suspicious Activity Rate (SARs filed / total alerts) — should improve with better tuning
+5. Tuning challenge: too sensitive = analyst overload; too lenient = missed crimes + regulatory fines
+6. Typology updates: as criminals evolve tactics, rules must be updated
+7. Lookback: historical analysis — if a new typology is identified, can you find it in past transactions?
+
+## 🌍 Real-World Example
+Commonwealth Bank was fined $700M by AUSTRAC in 2018 for failures in TM — specifically, their ATM network was used to deposit cash that was immediately transferred internationally. Their TM system had a coding error that disabled 53,506 suspicious matter reports over 3 years. Product failure → regulatory catastrophe.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+A PM role in Financial Crime at Wise involves building and tuning TM systems. Concrete decisions you'd own: which vendor (NICE Actimize, Nasdaq Verafin, in-house)? Rule tuning thresholds? Alert workflow design? How to reduce false positives without missing real ones? How do you measure TM system quality? This is complex PM work — it's why those roles pay well.
+
+## 🔑 Key Terms
+**TM (Transaction Monitoring)** — automated surveillance of transactions for suspicious patterns
+**Alert** — flagged transaction requiring human review; 99%+ are false positives
+**SAR/STR** — Suspicious Activity/Transaction Report; filed with AUSTRAC when suspicion confirmed
+**Typology** — known money laundering or fraud pattern (e.g. structuring, round-tripping)
+**False positive rate** — % of alerts that turn out to be legitimate activity; industry average ~95-99%
+**Behavioural analytics** — building a normal pattern per customer, flagging deviations
+
+## ❓ Test Yourself
+Q: What's the tradeoff when setting alert thresholds in a TM system?
+A: Lower threshold = more alerts = catch more suspicious activity but overwhelm analysts with false positives. Higher threshold = fewer alerts = less analyst workload but risk missing real crimes. The goal is risk-based calibration: high thresholds for low-risk customer segments, lower for high-risk. Always document the rationale.
+
+Q: Why are ML-based TM systems better than pure rule-based systems?
+A: Rules are known typologies — criminals adapt. ML builds a behavioural baseline and detects novel patterns without needing predefined rules. Also: ML can find network connections (multiple accounts, same device, same beneficiary) that rule systems miss. But ML models need explainability for regulatory review — "the model said so" isn't acceptable for SAR decisions.`,
+
+"kyc-advanced": `## 🧠 Core Concept
+KYC/CDD is a risk-based process — not every customer needs the same level of verification. Low-risk customers get streamlined onboarding; high-risk customers get deep scrutiny. The three levels are Simplified CDD, Standard CDD, and Enhanced Due Diligence (EDD). Key concepts: Ultimate Beneficial Ownership (UBO), Politically Exposed Persons (PEPs), and adverse media screening.
+
+## 🗺️ Visual Diagram
+\`\`\`
+CDD RISK-BASED APPROACH
+─────────────────────────────────────────────
+CUSTOMER TYPE → RISK LEVEL → CDD LEVEL
+
+Individual, domestic,          LOW
+known employer             → Simplified CDD
+                              ID + selfie only
+
+Standard business,            MEDIUM
+clear ownership            → Standard CDD
+                              ID, address, UBO,
+                              source of funds
+
+PEP / High-risk jurisdiction  HIGH
+Complex structure          → Enhanced Due Diligence
+Cash-intensive business       Full source of wealth,
+                              senior management
+                              approval, ongoing
+                              enhanced monitoring
+
+UBO IDENTIFICATION:
+Company → Who owns 25%+?
+  ├── Person A: 30% → UBO ✓
+  ├── Company B: 45% → Look through to B's owners
+  │       └── Person C: 100% of B → UBO ✓
+  └── Person D: 25% → borderline, document
+
+PEP SCREENING:
+Current PEP: Extremely high risk
+Former PEP: 12-24 months cooling off period
+Family/Close associates of PEP: PEP-adjacent risk
+\`\`\`
+
+## ⚙️ How It Works
+1. Identity verification: government ID + liveness check (selfie, NFC chip read)
+2. Address verification: utility bill, bank statement, or database check
+3. UBO identification: for companies, identify all natural persons owning 25%+ of shares/voting rights
+4. PEP screening: check customer name against PEP databases (Refinitiv, Dow Jones)
+5. Adverse media: check for negative news (convicted of fraud, linked to criminal investigation)
+6. Source of funds/wealth: for EDD — where does the money come from? (salary, inheritance, business income)
+7. Periodic review: high-risk customers reviewed annually; low-risk every 3-5 years
+
+## 🌍 Real-World Example
+Airwallex onboards SMEs globally. For a Singapore company with complex ownership structure, they'd need to identify all UBOs (going through multiple layers of holding companies), screen each UBO as an individual, check for PEP status, and run adverse media. For a sole trader in Australia — just ID + ABN lookup. Risk-based approach in practice.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+KYC is your onboarding product. Conversion rate vs risk quality is the central tradeoff. For Wise-level roles: "how would you design an EDD flow for a PEP that doesn't destroy the customer experience?" Good answer: digital document collection, asynchronous review so customer isn't blocked at one step, clear communication about why extra steps are needed, specific SLA for EDD completion.
+
+## 🔑 Key Terms
+**CDD (Customer Due Diligence)** — verifying customer identity and assessing risk; three levels
+**EDD (Enhanced Due Diligence)** — additional verification for high-risk customers
+**UBO (Ultimate Beneficial Owner)** — natural person owning 25%+ of a company, or who controls it
+**PEP (Politically Exposed Person)** — senior public official; elevated corruption risk
+**Adverse media** — negative news about a customer relevant to financial crime risk
+**Source of wealth (SoW)** — explanation and evidence of how a customer accumulated their assets
+
+## ❓ Test Yourself
+Q: Why is it important to "look through" company structures to find UBOs?
+A: Money launderers use layered company structures to obscure who actually controls the money. A UBO rule of 25% ownership threshold, applied through all layers, makes it much harder to hide behind shell companies. AML rules require going through as many layers as necessary until you find natural persons.
+
+Q: What's the difference between PEP screening and adverse media screening?
+A: PEP screening checks if someone holds (or held) a prominent public position — it's about the role, not wrongdoing. Adverse media checks for actual negative news — criminal investigations, fraud allegations, sanctions violations. A PEP with no adverse media is still high-risk (potential corruption). A non-PEP with adverse media may be equally risky.`,
+
+"fraud-vs-fincrime": `## 🧠 Core Concept
+Fraud and financial crime are related but distinct. Fraud is deception for personal gain — typically the perpetrator is external (stealing from the institution or its customers). Financial crime is broader — money laundering, sanctions violation, terrorist financing — where the financial system is the instrument of the crime. Understanding the distinction matters because the prevention, detection, and response mechanisms are different.
+
+## 🗺️ Visual Diagram
+\`\`\`
+FRAUD vs FINANCIAL CRIME
+─────────────────────────────────────────────
+FRAUD                    FINANCIAL CRIME
+(Deception for gain)     (Using finance for crime)
+─────────────────────────────────────────────
+Who is harmed?           Who is harmed?
+  Customer or bank         Society, financial
+                           system integrity
+
+Primary motive?          Primary motive?
+  Steal money              Conceal/move criminal
+                           proceeds; evade sanctions
+
+Scale per event?         Scale per event?
+  Usually small-medium     Can be massive
+  ($100s - $100Ks)         ($billions in AML)
+
+Speed of harm?           Speed of harm?
+  Immediate                Often slow/ongoing
+
+Regulation?              Regulation?
+  Consumer protection      Criminal law,
+  (ASIC, FCA)             AML/CTF Act, AUSTRAC
+
+OVERLAP ZONE:
+- Fraud proceeds → need to be laundered (fraud = predicate ML offence)
+- Account takeover (ATO): fraud entry point → mule accounts → ML
+- APP fraud: fraud mechanism → proceeds laundered through mule network
+
+APP FRAUD FLOW:
+Victim ──deceived──► Sends £10K to mule account
+                           ↓
+                     Mule moves to another mule
+                           ↓
+                     Cash out or crypto conversion
+                           ↓
+                     Predicate crime proceeds laundered
+\`\`\`
+
+## ⚙️ How It Works
+1. Account Takeover (ATO): attacker gains control of legitimate account → uses it to send funds
+2. Mule accounts: unwitting or complicit people recruited to receive and forward stolen funds
+3. APP fraud lifecycle: social engineering → victim payment → mule network → laundering
+4. Synthetic identity fraud: creating fake identities (real SSN/TFN + fake name) to obtain credit
+5. First-party fraud: customer lies about themselves to obtain credit they wouldn't otherwise qualify for
+6. FinCrime PM challenge: fraud prevention and AML are often separate teams but share data/signals
+
+## 🌍 Real-World Example
+AU's top scam type: investment scams ($1.5B losses in 2023). Perpetrator builds fake investment platform, victim deposits funds, platform "shows" returns to encourage more deposits, then disappears. The fraud is APP (victim authorised it); the proceeds then flow through mule networks (financial crime). Both teams need to work together.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+For Wise and Airwallex: you're building a payments product that can be used by mule accounts. Your outbound payment screening is as important as your inbound KYC. "How do you detect that a recipient is a mule account?" is a real PM question. Signals: account opened recently, many unrelated senders, immediate forwarding, geographic anomalies.
+
+## 🔑 Key Terms
+**ATO (Account Takeover)** — attacker gains unauthorised access to a legitimate customer account
+**Mule account** — bank account used to receive and forward criminal proceeds
+**APP fraud (Authorised Push Payment)** — victim tricked into authorising a payment to fraudster
+**Synthetic identity fraud** — combining real and fake data to create a false identity
+**First-party fraud** — customer deceives institution about their own circumstances (e.g. lying on loan application)
+**Predicate offence** — crime whose proceeds need to be laundered (fraud is a common predicate offence)
+
+## ❓ Test Yourself
+Q: How do you detect a mule account in your payment system?
+A: Behavioural signals: account recently opened (high-risk onboarding period), receives multiple payments from unrelated senders, forwards all funds out immediately (no balance retention), unusual geographic patterns, high velocity for account age. Network analysis: is this account connected to other known mule accounts by device, IP, or beneficiary links?
+
+Q: Why is the overlap between fraud and AML teams a product challenge?
+A: They traditionally have separate systems, data, and reporting lines. But fraud proceeds become AML cases, and AML cases often start with fraud. A PM who can build cross-team data sharing infrastructure — letting fraud signals enrich AML models and vice versa — creates a significant competitive advantage.`,
+
+"product-compliance": `## 🧠 Core Concept
+Compliance-by-design means building regulatory requirements into your product architecture from day one, rather than retrofitting them later. For fintech PMs, this means working alongside legal and compliance teams in discovery, not just in review. The best compliance products feel effortless to users while meeting the highest regulatory standards — this is where great PM work lives.
+
+## 🗺️ Visual Diagram
+\`\`\`
+COMPLIANCE AS PRODUCT THINKING
+─────────────────────────────────────────────
+TRADITIONAL APPROACH (BAD):
+Build product → Legal review → "Add compliance"
+→ Bolt-on, friction-heavy, expensive retrofit
+
+COMPLIANCE-BY-DESIGN (GOOD):
+Discovery: Include compliance in requirements
+     ↓
+Architecture: Privacy by design, data minimisation
+     ↓
+Build: Compliance features = product features
+     ↓
+Launch: Pre-approved, no last-minute blocks
+     ↓
+Iterate: Monitor compliance metrics alongside
+         product metrics
+
+RISK FRAMEWORK FOR FEATURES:
+┌──────────────────────────────────────────┐
+│ Before building any feature, answer:     │
+│                                          │
+│ 1. What data does this collect/store?   │
+│ 2. What regulatory obligations apply?   │
+│ 3. What's the worst-case compliance     │
+│    failure mode?                         │
+│ 4. How do we detect and remediate it?   │
+│ 5. Who signs off? (MLRO? Legal? DPO?)  │
+└──────────────────────────────────────────┘
+
+FEATURE GATING FOR COMPLIANCE:
+Risk tier 1 (low-risk customers):
+  Full feature access
+
+Risk tier 2 (medium-risk):
+  Limited transaction amounts
+  Enhanced monitoring
+
+Risk tier 3 (high-risk):
+  Manual review required
+  Restricted features
+  EDD before unlock
+\`\`\`
+
+## ⚙️ How It Works
+1. Privacy by design: minimise data collection, encrypt at rest/transit, set retention periods, consent flows
+2. Risk-based feature access: gate high-risk features (large transfers, crypto, international) behind additional verification
+3. Compliance metrics in your dashboard: SAR rates, false positive rates, customer risk distribution, onboarding completion by risk tier
+4. Regulatory change management: when laws change (e.g. new FATF guidance), it's a product sprint — not just a legal memo
+5. Regulatory horizon scanning: know what's coming 6-12 months out (e.g. AU APP fraud reimbursement rules)
+6. MLRO relationship: as PM you should have a direct relationship with your MLRO — they're a product stakeholder
+
+## 🌍 Real-World Example
+Wise's product compliance PM designs the customer journey so that verification steps are triggered by risk signals, not applied uniformly. A first-time user sending £50 gets a different journey than one trying to send £50,000 to a high-risk jurisdiction. This is risk-based design — compliance + UX optimised together.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+This is exactly what a Senior PM at Wise or Airwallex does. "Tell me about a time you navigated a compliance requirement in your product" — the ideal answer shows you understood the regulatory requirement deeply, involved compliance early, made intelligent tradeoffs between user experience and risk, and delivered a product that satisfied both. Smokeball and Sympli both had compliance elements — mine them.
+
+## 🔑 Key Terms
+**Privacy by design** — embedding privacy protections into product architecture from inception
+**Feature gating** — restricting access to product features based on customer risk tier
+**Risk-based approach** — applying controls proportionate to risk level; not one-size-fits-all
+**Regulatory horizon scanning** — monitoring upcoming regulatory changes that will require product work
+**MLRO (Money Laundering Reporting Officer)** — key compliance stakeholder for PMs at fintechs
+**Compliance debt** — built-up technical or process compliance issues that need remediation; like technical debt
+
+## ❓ Test Yourself
+Q: How would you explain to an engineer why a compliance feature should be treated as a core product feature?
+A: Compliance failures have existential consequences — fines, licence revocation, reputational damage. They're not "nice to have." Frame it: "This feature protects the business just as much as any growth feature grows it." Also: compliance features often improve product quality — better identity verification = less fraud = better unit economics.
+
+Q: What's "compliance debt" and how does it accumulate?
+A: Like technical debt, compliance debt is built-up shortcuts taken during growth — "we'll add that KYC check later," "we'll implement SAR reporting when we're bigger." As the company grows and regulators pay attention, this debt becomes urgent and expensive to fix. Senior PMs prevent it by treating compliance requirements as non-negotiable acceptance criteria from day one.`,
+
+"fincrime-pm": `## 🧠 Core Concept
+The PM role in financial crime is one of the most challenging and highly-paid in fintech — because you're building systems that must simultaneously protect the business from regulatory risk, enable legitimate customers seamlessly, and stay ahead of criminal typology evolution. You sit at the intersection of product, compliance, legal, data science, and operations.
+
+## 🗺️ Visual Diagram
+\`\`\`
+PM IN FINANCIAL CRIME — STAKEHOLDER MAP
+─────────────────────────────────────────────
+                    PM
+                  /  |  \\
+                 /   |   \\
+         Legal  /    |    \\ Data Science
+               /     |     \\
+              /      |      \\
+   Compliance/       |       \\Engineering
+   (MLRO)   /        |        \\
+           /    Operations     \\
+          /    (Analyst team)   \\
+         ────────────────────────
+
+WHAT YOU OWN:
+┌──────────────────────────────────────────┐
+│ KYC/CDD product experience              │
+│ Transaction monitoring rules & workflow  │
+│ SAR filing workflow and tooling          │
+│ Sanctions screening config               │
+│ Risk-based access/feature gating         │
+│ Compliance reporting dashboards          │
+│ Analyst tooling and productivity         │
+└──────────────────────────────────────────┘
+
+YOUR METRICS:
+├── Onboarding conversion by risk tier
+├── False positive rate (target: <95% FP)
+├── SAR filing rate + quality
+├── Time to clear alert (analyst efficiency)
+├── Regulatory finding rate (external audits)
+└── Customer friction score (compliance steps)
+\`\`\`
+
+## ⚙️ How It Works
+1. Rule ownership: you write the brief for new TM rules; data science builds them; analysts validate; you ship
+2. MLRO relationship: MLRO is your most important stakeholder — they sign off on AML policy; you implement it
+3. Regulatory interface: when AUSTRAC or ASIC audit, you provide evidence of controls — product decisions become regulatory documentation
+4. Analyst tooling: the compliance analysts reviewing alerts are your internal users — their productivity is your problem
+5. Typology response: when a new fraud/ML pattern emerges, you write the spec for the detection rule
+6. Metrics vs targets: regulators set minimum expectations; you set the product targets (often more stringent)
+
+## 🌍 Real-World Example
+Wise has a dedicated Financial Crime Product team. Their PM would own: the customer risk scoring model (working with data science), the TM rule library (working with compliance), the SAR workflow (working with MLRO and operations), and the sanctions screening configuration (working with legal). All of these are product features — they have UX, they have metrics, they have tradeoffs.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+If you're applying for a compliance/fintech PM role: you need to speak in terms of product metrics for compliance. Not "we monitor transactions" but "we maintain a false positive rate below 95% while achieving a SAR conversion rate of 0.3%, using a risk-based threshold framework reviewed quarterly with the MLRO." Quantified, ownership-driven, cross-functional. That's the answer that wins the role.
+
+## 🔑 Key Terms
+**MLRO (Money Laundering Reporting Officer)** — regulatory officer responsible for AML programme; PM's key compliance partner
+**SAR conversion rate** — % of alerts that become filed SARs; measure of TM system quality
+**False positive rate** — % of alerts that turn out to be legitimate; quality metric for TM
+**Typology** — specific pattern of financial crime behaviour; basis for TM rules
+**Regulatory finding** — issue identified by regulator in an audit; must be remediated
+**Analyst productivity** — how efficiently compliance analysts can review and close alerts; a product problem
+
+## ❓ Test Yourself
+Q: "How would you measure the quality of a transaction monitoring system?"
+A: Multiple metrics: (1) False positive rate — % of alerts that are legitimate (lower is better but can indicate mistuning); (2) SAR conversion rate — % of alerts that become SARs (too low = missing crime; too high = over-alerting); (3) Alert-to-decision time — how long analysts take per alert; (4) Regulatory findings — external audits flagging missed typologies; (5) Estimated typology coverage — do your rules cover known FATF typologies?
+
+Q: How do you prioritise a compliance feature vs a growth feature on your roadmap?
+A: Compliance features with regulatory deadlines or active regulatory findings are non-negotiable — they're P0. Beyond that: quantify the risk of NOT building the compliance feature (fine exposure, licence risk, reputational damage) and compare to the opportunity cost of NOT building the growth feature. Frame both in business impact terms. Involve MLRO and legal in the prioritisation conversation — they have views on risk tolerance.`,
+
+"ai-credit": `## 🧠 Core Concept
+AI is transforming credit underwriting by enabling lenders to use alternative data — real-time transaction flows, payroll patterns, e-commerce sales history — to assess creditworthiness more accurately than traditional bureau scores. This expands credit access for thin-file customers while potentially improving loss rates. But AI credit models also risk encoding and amplifying historical biases.
+
+## 🗺️ Visual Diagram
+\`\`\`
+TRADITIONAL vs AI CREDIT SCORING
+─────────────────────────────────────────────
+TRADITIONAL                AI-ENHANCED
+Bureau score only          Bureau + alternative data
+─────────────────────────────────────────────
+Credit history             + Bank transaction flows
+Employment                 + Real revenue (Shopify/
+Income (stated)              Xero data)
+Debt obligations           + Payroll frequency
+                           + Utility payment patterns
+                           + Rental payment history
+                           + Device/behaviour signals
+
+RESULT:                    RESULT:
+Rejects 30% of             Approves more of the 30%
+creditworthy               who were wrongly rejected
+applicants                 Improved loss rates
+(thin-file problem)
+
+BIAS RISK:
+Historical data reflects historical discrimination
+→ Model trained on past decisions inherits past bias
+→ E.g. zip code as proxy for race
+→ Explainability requirement: "why was I declined?"
+\`\`\`
+
+## ⚙️ How It Works
+1. Feature engineering: extract predictive features from raw transaction data (income regularity, expense volatility)
+2. Model training: gradient boosting / neural network trained on historical approvals + repayment outcomes
+3. Model validation: test on holdout data; check for protected attribute bias (gender, race proxies)
+4. Explainability (XAI): regulators require lenders to explain adverse decisions to applicants
+5. Challenger models: run new model against existing model on same applicants to compare performance
+6. Model monitoring: track approval rate, default rate, bias metrics over time as population shifts
+
+## 🌍 Real-World Example
+Airwallex's SME credit product uses transaction data flowing through their platform to underwrite working capital loans. A business with 12 months of growing revenue through Airwallex's accounts is a better credit risk than a business with the same bureau score but declining revenues. The data they already have is a competitive moat.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+AI credit is a hot product area — but also a regulatory minefield. "How would you build a fair AI credit model?" is a Wise-level interview question. Good answer: diverse training data, bias audits, protected attribute testing, explainability layer for adverse decision notices, ongoing monitoring, human override capability. Show you understand both the opportunity and the responsibility.
+
+## 🔑 Key Terms
+**Alternative data** — non-traditional data for credit scoring (transactions, rent payments, utility bills)
+**Thin-file customer** — person with insufficient credit history for bureau scoring
+**XAI (Explainable AI)** — making ML model decisions interpretable; required for credit adverse action notices
+**Bias audit** — systematic test of model outputs for disparate impact on protected groups
+**Feature importance** — which input variables most influence model predictions
+**Model drift** — model accuracy degrades over time as population characteristics change
+
+## ❓ Test Yourself
+Q: What's the "thin-file problem" and how does AI help?
+A: Traditional scoring requires years of credit history. Recent immigrants, young people, and those who've always paid cash have thin files — they look risky to bureaus but are actually creditworthy. AI models using alternative data (rental payments, bank transactions) can assess these customers on actual financial behaviour, not absence of history.
+
+Q: Why do regulators care about explainability in AI credit models?
+A: Consumers have a legal right to know why they were declined (AU: under CDR; EU: GDPR Article 22; US: ECOA adverse action notices). A black-box neural network can't answer "why was I declined?" Explainability is both a regulatory requirement and a fairness mechanism — if you can't explain a decision, you can't check it for bias.`,
+
+"ai-fraud": `## 🧠 Core Concept
+AI-powered fraud detection has become essential because fraudsters adapt faster than static rules can be updated. ML models detect anomalies in real time, learning normal behaviour patterns for each customer and flagging deviations. Graph neural networks identify fraud rings by mapping relationships between accounts, devices, and beneficiaries. The challenge is accuracy at millisecond latency.
+
+## 🗺️ Visual Diagram
+\`\`\`
+AI FRAUD DETECTION ARCHITECTURE
+─────────────────────────────────────────────
+TRANSACTION (real-time, <100ms decision)
+         ↓
+FEATURE EXTRACTION
+├── Amount (vs baseline)
+├── Merchant category
+├── Device fingerprint
+├── Location (vs home base)
+├── Time of day
+├── Transaction velocity (last 1h, 24h, 7d)
+└── Network signals (connected accounts)
+         ↓
+ML MODELS (ensemble)
+├── Gradient boosting (tabular features)
+├── Neural network (sequence/behaviour)
+└── Graph network (relationship mapping)
+         ↓
+FRAUD SCORE (0-100)
+         ↓
+DECISION ENGINE
+├── <20: Approve
+├── 20-70: Step-up auth (3DS, biometric)
+└── >70: Decline / block / alert
+         ↓
+FEEDBACK LOOP
+├── Confirmed fraud → retrain model
+└── False positive → retrain model
+\`\`\`
+
+## ⚙️ How It Works
+1. Feature extraction: real-time calculation of 200+ features per transaction
+2. Ensemble models: multiple models vote — reduces single-model bias
+3. Graph neural networks: detect that "account A and account B were opened from the same device in the same session" even if they appear unrelated
+4. Real-time vs batch: transaction approval must be <100ms; deeper analysis runs async
+5. Feedback loop: confirmed fraud cases retrain the model; false positives adjust thresholds
+6. Human-in-the-loop: high-value transactions or new account patterns flagged for analyst review
+
+## 🌍 Real-World Example
+Airwallex's transaction monitoring uses ML to detect anomalies in cross-border payment patterns. A corporate customer normally sending $50K/month to 3 suppliers — suddenly sending $500K to 20 new recipients in 5 new countries — triggers a review. The ML model catches this without a predefined rule for every possible pattern.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+As a fraud PM, you're the product owner of the fraud score — what threshold triggers a decline? A step-up challenge? A block? Every threshold is a UX/risk tradeoff. A declined transaction that wasn't fraud is an angry customer; an approved transaction that was fraud is a loss + potential chargeback. Your metric: fraud rate vs false decline rate — optimise both simultaneously.
+
+## 🔑 Key Terms
+**Fraud score** — real-time ML-generated risk score per transaction (0-100)
+**Graph neural network (GNN)** — ML architecture detecting patterns in relationship networks (fraud rings)
+**Ensemble model** — combining multiple ML models to improve accuracy and reduce bias
+**False decline rate** — % of legitimate transactions incorrectly blocked; major UX impact
+**Step-up authentication** — requesting additional verification (3DS, biometric) when risk is medium
+**Feedback loop** — confirmed fraud/false positive data fed back to retrain models
+
+## ❓ Test Yourself
+Q: Why do fraudsters deliberately probe payment systems and how do you detect it?
+A: Fraudsters "card test" — make small transactions to verify stolen card details are valid, then make large fraudulent purchases. Detection: velocity rules (multiple small transactions in short window), merchant pattern (testing on low-friction merchants), time patterns (probing during off-hours). BIN attack detection: same BIN range, many cards, similar amounts.
+
+Q: What's the product challenge of real-time fraud scoring at millisecond latency?
+A: Your fraud model must return a score before the payment network times out (~3-5 seconds for authorisation, with <200ms for your system). This constrains model complexity — a deep neural network with 1000 features can't run in 50ms. Engineers design tiered systems: fast rules first, then lightweight ML, with heavy models running async for post-authorisation analysis.`,
+
+"ai-compliance": `## 🧠 Core Concept
+RegTech uses AI to make compliance more efficient, accurate, and scalable. The two biggest applications are automated KYC (AI-powered identity verification and document checking) and AI-enhanced transaction monitoring (NLP for narrative analysis, ML for pattern detection, graph analytics for network analysis). Regulators are cautiously supportive but require explainability.
+
+## 🗺️ Visual Diagram
+\`\`\`
+AI IN COMPLIANCE (RegTech)
+─────────────────────────────────────────────
+AUTOMATED KYC
+Document scan → OCR extract → Verify vs database
+Selfie → Liveness check → Face match to ID
+Name → NLP normalise → Screen vs PEP/sanctions
+Risk score → Auto-approve low risk → Queue EDD
+
+NLP FOR TM NARRATIVES
+Payment reference: "Invoice for consulting services"
+NLP: Is this consistent with customer profile?
+     Known typology phrases?
+     Prior similar references?
+
+GRAPH ANALYTICS FOR FRAUD/ML RINGS
+┌─────────────────────────────────────────┐
+│  Account A ←──── same device ────► B   │
+│     │                                   │
+│  beneficiary C ←─ same IP ─► Account D │
+│                                         │
+│  → Ring detected: likely mule network  │
+└─────────────────────────────────────────┘
+
+REGULATORY REPORTING AUTOMATION
+Manual: Analyst reviews → writes STR narrative
+AI-assisted: System drafts STR narrative
+             Analyst reviews + approves
+             → 60% time saving
+\`\`\`
+
+## ⚙️ How It Works
+1. Document AI: OCR + ML extracts fields from passports, driving licences; verifies authenticity signals
+2. Liveness detection: video AI checks that selfie isn't a printed photo or deep fake
+3. NLP screening: normalises names across scripts (Arabic → Latin), handles abbreviations, finds aliases
+4. Continuous monitoring: re-screens customer database when sanctions lists update (not just at onboarding)
+5. SAR/STR drafting: LLMs generate narrative summaries of suspicious activity for analyst review
+6. Explainability: for every AI compliance decision, system must record reasoning that can be shown to regulators
+
+## 🌍 Real-World Example
+Airwallex uses AI-powered KYC (vendors like Onfido, Jumio, or in-house) to verify identity documents in seconds. Before AI: manual document review took 2-5 days. Now: 80% auto-approved in under 60 seconds, 20% referred to human review for edge cases. The PM problem: calibrating the auto-approve threshold to maximise automation without increasing fraud-through-onboarding rate.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+RegTech PM is a growing, high-value niche. "How would you use AI to improve compliance efficiency?" — strong answer: auto-KYC for onboarding (conversion + cost), NLP for alert narrative generation (analyst productivity), graph analytics for network detection (quality), continuous sanctions screening (reduce manual re-screen cycles). Each is a product project with measurable ROI.
+
+## 🔑 Key Terms
+**RegTech** — technology solutions enabling efficient regulatory compliance
+**Document AI** — ML models extracting and verifying data from identity documents
+**Liveness detection** — AI confirming that biometric capture is of a live person (not a photo/video)
+**NLP (Natural Language Processing)** — AI processing and understanding text; used for narrative analysis
+**Continuous monitoring** — re-screening customer database against updated sanctions/PEP lists automatically
+**Explainable AI (XAI)** — requirement to document how AI reached a compliance decision for regulators
+
+## ❓ Test Yourself
+Q: What's the risk of fully automating KYC decisions with AI?
+A: False approval risk (fraud slips through), false rejection risk (legitimate customers blocked), bias (models trained on non-diverse data fail on certain populations), regulatory risk (if AI can't explain a rejection, it may violate adverse action requirements), and adversarial attacks (deepfakes, synthetic identities). Best practice: AI for screening, human oversight for edge cases, regular bias audits.
+
+Q: How does AI reduce false positives in transaction monitoring?
+A: Traditional rules fire on all transactions meeting a threshold (e.g. >$10K) regardless of context. ML builds a per-customer behavioural baseline — a $10K transaction from a business that regularly sends $10K+ is low-risk; same transaction from an individual who never has is high-risk. Contextualisation dramatically reduces false positive rates.`,
+
+"ai-payments": `## 🧠 Core Concept
+AI in payments operates at multiple layers: intelligent routing (which rail gets the best outcome?), risk scoring (should this payment be approved?), reconciliation automation (matching millions of transactions), and predictive analytics (forecasting cash flow, chargeback probability). The result is faster, cheaper, and more reliable payment infrastructure.
+
+## 🗺️ Visual Diagram
+\`\`\`
+AI APPLICATIONS IN PAYMENTS
+─────────────────────────────────────────────
+SMART PAYMENT ROUTING
+Payment $10K AU → UK
+AI selects: SWIFT vs local clearing vs 
+            partner network
+Based on: cost, speed, success rate,
+          FX rate at this moment
+→ Real-time optimisation vs fixed rules
+
+FX OPTIMISATION
+Traditional: fix FX rate at payment time
+AI: predict FX movement, 
+    optimal execution timing,
+    hedge dynamically for large flows
+
+RECONCILIATION AI
+Before: Analysts manually match 
+        100K transactions to invoices
+After: NLP + matching ML reconciles 90%+
+       Humans review exceptions only
+       → 80% time saving
+
+CHARGEBACK PREDICTION
+ML model predicts:
+Which merchants are at risk of high chargebacks?
+Which transactions most likely to be disputed?
+→ Proactive intervention before chargeback filed
+\`\`\`
+
+## ⚙️ How It Works
+1. Smart routing: ML model scores each payment route (cost, speed, success probability) and selects optimal
+2. Dynamic FX: ML predicts short-term exchange rate movements; executes large FX orders in tranches
+3. Reconciliation: NLP matches payment references to invoices; ML handles format variations
+4. Chargeback risk: model predicts dispute probability per transaction; high-risk flagged for review
+5. Cash flow forecasting: predicts when businesses will need liquidity based on historical patterns
+6. Anomaly detection: flags unusual payment patterns for investigation (operational risk, not just fraud)
+
+## 🌍 Real-World Example
+Airwallex's smart routing engine selects the optimal payment path for each cross-border transfer in real time. For a USD→JPY transfer, it compares: direct SWIFT route cost vs routing via a partner bank vs using Airwallex's own JPY liquidity. The AI optimises the tradeoff between speed, cost, and FX rate in milliseconds.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+Payments intelligence is a core product differentiator — every payments company claims to be fast and cheap, but AI-powered routing is where the real efficiency gains live. "How would you use AI to improve Airwallex's payment success rates?" — answer: smart routing based on historical success rates by corridor/rail/time, predictive maintenance of route quality, real-time failover when a route degrades.
+
+## 🔑 Key Terms
+**Smart routing** — ML-driven selection of optimal payment path per transaction
+**Payment success rate** — % of payment attempts that complete successfully; key quality metric
+**Reconciliation** — matching payment records to invoices/accounting entries; critical for business customers
+**Dynamic hedging** — using ML to optimise FX hedge timing and size to reduce cost
+**Cash flow forecasting** — predicting future cash position based on payment patterns
+**Straight-through processing (STP)** — % of payments that complete without manual intervention; automation metric
+
+## ❓ Test Yourself
+Q: What's the product value of improving payment success rates by 2%?
+A: At scale, significant. If Airwallex processes $10B/year: 2% failure rate = $200M in failed payments. Each failed payment costs: customer frustration, support ticket, potential churn, reprocessing cost. 2% improvement directly reduces operational cost, improves NPS, and reduces revenue loss from abandoned transactions.
+
+Q: How does AI help with FX risk management for a payments company?
+A: A payments company holding multi-currency positions faces FX risk — AUD deposits funding JPY payouts mean they're long AUD/short JPY. AI models predict short-term FX volatility and optimal hedge execution timing. They also aggregate exposure across all customer flows to hedge net positions rather than each transaction individually — much cheaper.`,
+
+"ai-future": `## 🧠 Core Concept
+The next wave of AI in finance goes beyond automation of existing processes — it's about structural change in how financial services are delivered. Embedded finance puts financial products inside non-financial apps. Agentic finance means AI agents managing money autonomously on behalf of humans. These trends will reshape every PM job in fintech over the next 5 years.
+
+## 🗺️ Visual Diagram
+\`\`\`
+THE FUTURE OF FINANCE: DISRUPTION MAP
+─────────────────────────────────────────────
+TODAY → NEAR FUTURE → FURTHER OUT
+
+BANKING
+Branch banking → Digital banking → Embedded banking
+                                   (finance inside 
+                                    Shopify, Slack,
+                                    your supply chain)
+
+PAYMENTS
+Manual initiation → Smart scheduling → Autonomous
+                                        payment agents
+                                        (pay when optimal)
+
+CREDIT
+Annual review → Real-time scoring → Continuous credit
+                                    (limit adjusts 
+                                     in real-time with
+                                     business performance)
+
+COMPLIANCE
+Manual review → AI-assisted → Fully automated
+                               (AI files SARs,
+                                screens, reports)
+
+AGENTIC FINANCE
+Human: "Pay all my suppliers on the best day"
+AI agent: monitors cash, FX, invoice due dates
+          → executes optimal payment timing
+          → reports back
+\`\`\`
+
+## ⚙️ How It Works
+1. BaaS (Banking as a Service): banks expose core capabilities via APIs to non-banks (Airwallex, Stripe Treasury)
+2. Embedded finance: non-financial companies offer financial products in-context (Shopify Capital, Uber Money)
+3. Open Finance: extension of Open Banking to investment, insurance, pension data
+4. Agentic finance: LLM-based AI agents with tool-use capability act on financial accounts autonomously
+5. CBDC (Central Bank Digital Currency): government-issued digital currency on a state-controlled ledger
+6. Real-time everything: regulatory reporting, settlement, credit decisioning move to real-time
+
+## 🌍 Real-World Example
+Airwallex is already moving towards embedded finance — their API allows software platforms to embed Airwallex payments directly into their products. A logistics SaaS company can offer cross-border supplier payments without building payment infrastructure. Airwallex becomes invisible infrastructure, not a consumer brand.
+
+## 💼 PM Lens — Why This Matters for Your Interviews
+This is the "where is the industry going?" question that closes senior PM interviews. Strong answer: (1) Embedded finance removes the need for standalone fintech apps — financial services become contextual, (2) AI agents will execute financial tasks autonomously — PMs need to design for non-human users, (3) Real-time infrastructure removes float/settlement as revenue sources — new models needed. Show you think beyond your next sprint.
+
+## 🔑 Key Terms
+**BaaS (Banking as a Service)** — banks offering core capabilities via APIs to non-bank companies
+**Embedded finance** — financial products integrated natively into non-financial software/platforms
+**Agentic finance** — AI agents with autonomous capability to execute financial tasks on behalf of users
+**CBDC (Central Bank Digital Currency)** — state-issued digital currency; programmable money
+**Open Finance** — extension of Open Banking to all financial data (investments, insurance, pensions)
+**Real-time regulatory reporting** — regulators receiving transaction data in real-time rather than batch reports
+
+## ❓ Test Yourself
+Q: How does embedded finance change the competitive landscape for fintechs like Airwallex?
+A: Short-term opportunity: Airwallex becomes infrastructure for thousands of software companies, massively expanding reach without consumer marketing spend. Long-term risk: if every software platform has embedded finance, the differentiation is API quality and pricing, not brand. Competitive moat must shift from product to network effects and switching costs.
+
+Q: What are the risks of agentic finance for compliance?
+A: If an AI agent makes a payment on a user's behalf, who is accountable if it violates sanctions? How do you get meaningful consent from a user for actions the AI takes autonomously? How do you ensure AML controls apply to agent-initiated transactions? These are open regulatory questions — the PM who can design compliant agentic finance products will be extremely valuable.`
+
+};
+const CURRICULUM = [
+  { id:"foundations",icon:"🏛️",title:"Foundations",subtitle:"How money & banking works",color:"#C8A96E",topics:[
+    {id:"what-is-money",title:"What Is Money?",desc:"Origin, types, fiat vs commodity, trust systems"},
+    {id:"banking-basics",title:"How Banks Work",desc:"Deposits, lending, fractional reserve, money creation"},
+    {id:"central-banks",title:"Central Banks & Monetary Policy",desc:"RBA, Fed, ECB — interest rates, inflation, QE"},
+    {id:"financial-system",title:"The Financial System",desc:"Commercial banks, investment banks, regulators, markets"},
+    {id:"time-value",title:"Time Value of Money",desc:"NPV, discount rates, compounding — why $1 today ≠ $1 tomorrow"},
+  ]},
+  { id:"credit-debt",icon:"💳",title:"Credit & Debt",subtitle:"How borrowing shapes economies",color:"#7B9E87",topics:[
+    {id:"credit-basics",title:"Credit 101",desc:"Credit scores, bureaus, credit history, why lenders care"},
+    {id:"loans",title:"Loans & Interest",desc:"Principal, APR, amortisation, secured vs unsecured"},
+    {id:"debt-instruments",title:"Debt Instruments",desc:"Bonds, mortgages, revolving credit, overdrafts"},
+    {id:"underwriting",title:"Underwriting & Credit Risk",desc:"How lenders decide: LTV, DTI, probability of default"},
+    {id:"debt-economy",title:"Debt Cycles & Leverage",desc:"Good vs bad debt, Ray Dalio's debt cycle, systemic risk"},
+  ]},
+  { id:"payments",icon:"⚡",title:"Payments",subtitle:"Moving money in the modern world",color:"#6B8FD4",topics:[
+    {id:"payment-rails",title:"Payment Rails",desc:"SWIFT, ACH, SEPA, RTGS, NPP — how money moves globally"},
+    {id:"cards",title:"Cards & Networks",desc:"Visa/MC 4-party model, interchange, MDR, issuer vs acquirer"},
+    {id:"digital-payments",title:"Digital & Mobile Payments",desc:"Wallets, QR codes, tokenisation, NFC, A2A payments"},
+    {id:"settlement",title:"Clearing & Settlement",desc:"From tap to fund transfer — T+0/T+1/T+2, netting, finality"},
+    {id:"cross-border",title:"Cross-Border Payments",desc:"Correspondent banking, FX, remittance, SWIFT vs alternatives"},
+    {id:"open-banking",title:"Open Banking & PSD2",desc:"APIs, TPPs, consent frameworks, SCA, CDR"},
+  ]},
+  { id:"compliance",icon:"🛡️",title:"Compliance & Risk",subtitle:"Rules that govern financial systems",color:"#D4836B",topics:[
+    {id:"aml-kyc",title:"AML & KYC Fundamentals",desc:"Anti-money laundering lifecycle, CDD, FATF recommendations"},
+    {id:"pci-dss",title:"PCI-DSS Deep Dive",desc:"12 requirements, compliance levels, SAQ types, tokenisation"},
+    {id:"fraud",title:"Fraud & Chargeback Mechanics",desc:"Fraud typologies, dispute lifecycle, reason codes, friendly fraud"},
+    {id:"regulations",title:"Global Regulatory Frameworks",desc:"APRA, ASIC, MAS, DFSA, FCA — who regulates what where"},
+    {id:"data-privacy",title:"Data Privacy in Finance",desc:"GDPR, Privacy Act AU, data residency, breach obligations"},
+  ]},
+  { id:"financial-crime",icon:"🔍",title:"Financial Crime",subtitle:"The Wise-level deep dive",color:"#B87FC4",topics:[
+    {id:"money-laundering",title:"Money Laundering: The 3-Stage Model",desc:"Placement, layering, integration — typologies, red flags"},
+    {id:"terrorist-financing",title:"Terrorist Financing & Sanctions",desc:"CFT, OFAC, UN sanctions lists, SDN screening"},
+    {id:"transaction-monitoring",title:"Transaction Monitoring Systems",desc:"Rule-based vs ML, alert management, SARs, false positives"},
+    {id:"kyc-advanced",title:"KYC / CDD / EDD in Depth",desc:"Customer risk rating, UBO, PEPs, adverse media"},
+    {id:"fraud-vs-fincrime",title:"Fraud vs Financial Crime",desc:"Differences, APP fraud, account takeover, mule networks"},
+    {id:"product-compliance",title:"Building Compliant Products",desc:"Privacy by design, risk frameworks, feature gating"},
+    {id:"fincrime-pm",title:"PM Role in Financial Crime",desc:"TM tooling, MLRO relationships, compliance prioritisation"},
+  ]},
+  { id:"ai-fintech",icon:"🤖",title:"AI in Finance",subtitle:"How AI is reshaping banking",color:"#9B7ED4",topics:[
+    {id:"ai-credit",title:"AI in Credit & Lending",desc:"Algorithmic underwriting, alternative data, bias"},
+    {id:"ai-fraud",title:"AI in Fraud Detection",desc:"ML anomaly detection, graph networks, real-time decisioning"},
+    {id:"ai-compliance",title:"AI in Compliance — RegTech",desc:"Automated KYC, NLP for TM, model explainability"},
+    {id:"ai-payments",title:"AI in Payments",desc:"Smart routing, chargeback prediction, reconciliation"},
+    {id:"ai-future",title:"Embedded & Autonomous Finance",desc:"BaaS, embedded finance, agentic finance, disruption map"},
+  ]},
+];
+
+const ACRONYMS = [
+  {term:"AML",full:"Anti-Money Laundering",def:"Laws preventing criminals disguising illegal funds as legitimate income. Core compliance obligation for all financial institutions."},
+  {term:"KYC",full:"Know Your Customer",def:"Verifying client identity and assessing risk at onboarding and ongoing. Includes ID verification, address checks, and document collection."},
+  {term:"CDD",full:"Customer Due Diligence",def:"Gathering and verifying customer info to assess risk. Three levels: Simplified (low risk), Standard, Enhanced (high risk)."},
+  {term:"EDD",full:"Enhanced Due Diligence",def:"Higher scrutiny for high-risk customers — PEPs, high-value transactions, high-risk jurisdictions. Requires senior sign-off."},
+  {term:"PEP",full:"Politically Exposed Person",def:"Individual in a prominent public function. Elevated corruption risk. Requires EDD and ongoing monitoring. Family/associates are PEP-adjacent."},
+  {term:"UBO",full:"Ultimate Beneficial Owner",def:"Natural person(s) ultimately owning/controlling a legal entity, typically 25%+. Critical for preventing shell company money laundering."},
+  {term:"SAR",full:"Suspicious Activity Report",def:"Report filed with AUSTRAC (AU) when suspicious activity is detected. Tipping off the customer is a criminal offence."},
+  {term:"STR",full:"Suspicious Transaction Report",def:"AU/APAC equivalent of SAR. Filed with AUSTRAC on reasonable suspicion of money laundering or terrorism financing."},
+  {term:"CTR",full:"Cash Transaction Report",def:"Mandatory report for cash transactions above threshold (AU: $10,000). Filed regardless of suspicion — purely threshold-based."},
+  {term:"TM",full:"Transaction Monitoring",def:"Automated screening of customer transactions to detect suspicious patterns, policy violations, or regulatory triggers."},
+  {term:"CFT",full:"Counter-Financing of Terrorism",def:"Measures preventing terrorist activity financing. Paired with AML as 'AML/CFT'. TF amounts often small — harder to detect than ML."},
+  {term:"FATF",full:"Financial Action Task Force",def:"Global body setting AML/CFT standards. 40 Recommendations. Grey list = increased monitoring; Black list = call for action."},
+  {term:"OFAC",full:"Office of Foreign Assets Control",def:"US Treasury administering economic sanctions. Extraterritorial — non-US companies using USD or US banks must comply."},
+  {term:"SDN",full:"Specially Designated Nationals",def:"OFAC's blocked persons/entities list. Transactions must be frozen and reported. Extraterritorial application makes it globally relevant."},
+  {term:"MLRO",full:"Money Laundering Reporting Officer",def:"Officer responsible for AML programme and filing SARs. Regulated, personally liable. Key PM stakeholder at fintechs."},
+  {term:"PCI-DSS",full:"Payment Card Industry Data Security Standard",def:"Security standard for organisations handling card data. 12 requirements, 4 compliance levels. Tokenisation is the primary scope-reducer."},
+  {term:"PSD2",full:"Payment Services Directive 2",def:"EU regulation requiring banks to open payment infrastructure to licensed third parties via APIs. Enabled Open Banking. Introduced SCA."},
+  {term:"SCA",full:"Strong Customer Authentication",def:"PSD2 requirement for 2-factor authentication. Must use 2 of 3: knowledge (PIN), possession (phone), inherence (biometrics)."},
+  {term:"3DS",full:"3D Secure",def:"Card authentication for online (CNP) transactions. 3DS2 supports frictionless flows using device data and risk scoring."},
+  {term:"PSP",full:"Payment Service Provider",def:"Company offering merchants card acceptance services — e.g. Stripe, Adyen, Square. Aggregates acquiring and takes on merchant risk."},
+  {term:"MDR",full:"Merchant Discount Rate",def:"Total % fee merchant pays to accept cards. Comprised of interchange + scheme fee (Visa/MC) + acquirer margin. Typically 1-3%."},
+  {term:"BIN",full:"Bank Identification Number",def:"First 6-8 digits of a card identifying the issuing bank, brand, type, and country. Used for routing, fraud detection, and screening."},
+  {term:"SWIFT",full:"Society for Worldwide Interbank Financial Telecommunication",def:"Global messaging network for international payment instructions. 11,000+ institutions. SWIFT sends instructions — it doesn't move money."},
+  {term:"RTGS",full:"Real-Time Gross Settlement",def:"Interbank transfers settled individually and immediately in central bank money. Irrevocable. Australia uses RITS. Used for property settlements."},
+  {term:"NPP",full:"New Payments Platform",def:"Australia's real-time payments infrastructure. Near-instant, 24/7. Supports PayID and Osko. Launched 2018."},
+  {term:"ACH",full:"Automated Clearing House",def:"US batch payment network for debits and credits. Overnight batches — not real-time. Covers payroll and direct debit."},
+  {term:"SEPA",full:"Single Euro Payments Area",def:"EU payment integration for euro transfers across 36 countries. SCT for standard transfers; SCT Inst for instant."},
+  {term:"LTV",full:"Loan-to-Value Ratio",def:"Loan amount ÷ asset value. $800K on $1M property = 80% LTV. Above 80% typically requires Lenders Mortgage Insurance in AU."},
+  {term:"DTI",full:"Debt-to-Income Ratio",def:"Monthly debt payments ÷ gross monthly income. Key underwriting metric. Above 43% monthly = high risk flag."},
+  {term:"APR",full:"Annual Percentage Rate",def:"Yearly borrowing cost including ALL fees. Always higher than the nominal interest rate. Required disclosure in most jurisdictions."},
+  {term:"NFC",full:"Near Field Communication",def:"Short-range wireless for tap-to-pay within ~4cm. Used in Apple Pay, Google Pay, contactless cards. Transmits tokenised data — not real PAN."},
+  {term:"A2A",full:"Account-to-Account",def:"Direct bank transfer bypassing card networks. Lower cost (no interchange), faster settlement. Enabled by Open Banking PISP flows."},
+  {term:"AUSTRAC",full:"Australian Transaction Reports and Analysis Centre",def:"AU's financial intelligence agency and AML/CTF regulator. All fintechs, banks, crypto exchanges must register and report."},
+  {term:"APRA",full:"Australian Prudential Regulation Authority",def:"Regulates AU banks, insurers, super funds. Sets capital adequacy (Basel III), liquidity rules, and stress testing requirements."},
+  {term:"ASIC",full:"Australian Securities and Investments Commission",def:"AU's corporate, markets, and conduct regulator. Consumer protection, market integrity, and financial service licensing (AFSL)."},
+  {term:"MAS",full:"Monetary Authority of Singapore",def:"Singapore's central bank and integrated financial regulator. Key for fintech licensing under the Payment Services Act."},
+  {term:"DFSA",full:"Dubai Financial Services Authority",def:"Independent regulator of DIFC financial services. English common law. Innovation-friendly sandbox. Key for Dubai market fintech roles."},
+  {term:"APP Fraud",full:"Authorised Push Payment Fraud",def:"Victim manipulated into authorising a payment to a fraudster. Invoice fraud, romance scams, impersonation. UK mandatory reimbursement now law."},
+  {term:"BaaS",full:"Banking as a Service",def:"Licensed banks providing core financial infrastructure via APIs to non-banks to embed financial products without a full banking licence."},
+  {term:"RegTech",full:"Regulatory Technology",def:"Technology enabling efficient compliance — automated KYC, AI transaction monitoring, regulatory reporting, explainable decisioning."},
+  {term:"FinCEN",full:"Financial Crimes Enforcement Network",def:"US Treasury bureau analysing financial transactions to combat money laundering and terrorism. Receives SARs from US institutions."},
+  {term:"XAI",full:"Explainable AI",def:"Making ML model decisions interpretable by humans. Required for credit adverse action notices and AML decisions reviewable by regulators."},
+  {term:"TBML",full:"Trade-Based Money Laundering",def:"Using import/export invoice manipulation to move value across borders. Hardest ML typology to detect."},
+  {term:"CNP",full:"Card-Not-Present",def:"Card transactions without the physical card — online purchases. Highest fraud risk. 3DS exists to add authentication for CNP."},
+  {term:"STP",full:"Straight-Through Processing",def:"% of payments completed without manual intervention. High STP = efficient, scalable ops. AI drives STP improvements."},
+  {term:"CDR",full:"Consumer Data Right",def:"Australia's open banking framework giving customers the right to share financial data with accredited third parties. Active since 2020."},
+  {term:"CBUAE",full:"Central Bank of the UAE",def:"UAE's central bank and primary financial regulator. Oversees AML/CFT for licensed institutions operating in UAE outside DIFC."},
+];
+
+// ── State ──
+let state = {
+  view: 'home',
+  activeModuleId: null,
+  activeTopicId: null,
+  glossarySearch: '',
+  expandedAcronym: null,
+  completed: new Set(JSON.parse(localStorage.getItem('fa-v2-completed') || '[]')),
+};
+
+function save() {
+  localStorage.setItem('fa-v2-completed', JSON.stringify([...state.completed]));
+}
+
+function getModule(id) { return CURRICULUM.find(m => m.id === id); }
+function getTopic(modId, topId) { return getModule(modId)?.topics.find(t => t.id === topId); }
+
+// ── Markdown renderer ──
+function renderMD(text, color) {
+  if (!text) return '<p style="color:#4a4030">Lesson coming soon.</p>';
+  color = color || '#C8A96E';
+  const borderColor = color + '25';
+  const lines = text.split('\n');
+  let html = '';
+  let inPre = false;
+  let preBuffer = [];
+
+  function inlineFormat(line) {
+    return line
+      .replace(/\*\*([^*]+)\*\*/g, '<strong class="ls">$1</strong>')
+      .replace(/`([^`]+)`/g, '<code class="lc">$1</code>')
+      .replace(/\*([^*]+)\*/g, '<em style="color:#a89060">$1</em>');
+  }
+
+  lines.forEach(line => {
+    if (line.startsWith('```')) {
+      if (inPre) {
+        html += '<pre>' + preBuffer.join('\n').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</pre>';
+        preBuffer = []; inPre = false;
+      } else { inPre = true; }
+      return;
+    }
+    if (inPre) { preBuffer.push(line); return; }
+
+    if (line.startsWith('## ')) {
+      html += `<h2 class="lesson-h2" style="color:${color};border-bottom:1px solid ${borderColor}">${line.slice(3)}</h2>`;
+    } else if (line.startsWith('### ')) {
+      html += `<h3 class="lesson-h3">${line.slice(4)}</h3>`;
+    } else if (line.match(/^[-*] /)) {
+      html += `<div class="bullet"><span class="bullet-dot" style="color:${color}">▸</span><p class="lesson-p">${inlineFormat(line.slice(2))}</p></div>`;
+    } else if (line.match(/^\d+\. /)) {
+      const num = line.match(/^(\d+)\./)[1];
+      html += `<div class="num-item"><span class="num-dot" style="color:${color}">${num}.</span><p class="lesson-p">${inlineFormat(line.replace(/^\d+\.\s*/, ''))}</p></div>`;
+    } else if (line.trim() === '') {
+      html += '<div style="height:.35rem"></div>';
+    } else {
+      html += `<p class="lesson-p">${inlineFormat(line)}</p>`;
+    }
+  });
+  if (inPre && preBuffer.length) html += '<pre>' + preBuffer.join('\n').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</pre>';
+  return html;
+}
+
+// ── Render ──
+function render() {
+  const total = CURRICULUM.reduce((s, m) => s + m.topics.length, 0);
+  const progress = Math.round((state.completed.size / total) * 100);
+  const mod = state.activeModuleId ? getModule(state.activeModuleId) : null;
+  const topic = (mod && state.activeTopicId) ? getTopic(state.activeModuleId, state.activeTopicId) : null;
+  const accent = mod?.color || '#C8A96E';
+
+  // Header
+  const backBtn = state.view !== 'home'
+    ? `<button onclick="goBack()" style="background:none;border:none;color:#4a4030;cursor:pointer;font-size:1rem;padding:.2rem .4rem .2rem 0;transition:color .15s" onmouseover="this.style.color='#C8A96E'" onmouseout="this.style.color='#4a4030'">←</button>`
+    : '';
+
+  document.getElementById('app').innerHTML = `
+  <header style="position:sticky;top:0;z-index:200;background:#0f0d0af0;backdrop-filter:blur(16px);border-bottom:1px solid #1c1810;padding:.7rem 1.1rem;display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:.65rem">
+      ${backBtn}
+      <div onclick="navigate('home')" style="cursor:pointer">
+        <div style="font-family:Georgia,serif;font-size:.97rem;font-weight:600;color:#e8dcc8">Finance Academy</div>
+        <div style="font-size:.6rem;color:#3a2e20;letter-spacing:.1em;text-transform:uppercase">Fintech PM · Mo</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:.6rem">
+      <button class="nav-tag ${state.view==='glossary'?'active':''}" onclick="navigate('glossary')">A–Z ${ACRONYMS.length}</button>
+      <div style="display:flex;align-items:center;gap:.4rem">
+        <span style="font-size:.7rem;color:#C8A96E;font-weight:600">${state.completed.size}/${total}</span>
+        <div style="width:48px;height:3px;background:#2a2418;border-radius:2px"><div style="height:100%;width:${progress}%;background:#C8A96E;border-radius:2px;transition:width .5s"></div></div>
+      </div>
+    </div>
+  </header>
+  <div id="page" class="fade" style="padding:1.2rem 1.1rem;max-width:660px;margin:0 auto">${renderPage(total, mod, topic, accent)}</div>`;
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderPage(total, mod, topic, accent) {
+  if (state.view === 'home') return renderHome(total);
+  if (state.view === 'module' && mod) return renderModule(mod);
+  if (state.view === 'lesson' && mod && topic) return renderLesson(mod, topic, accent);
+  if (state.view === 'glossary') return renderGlossary();
+  return renderHome(total);
+}
+
+function renderHome(total) {
+  const stats = [{v:CURRICULUM.length,l:'Modules'},{v:total,l:'Lessons'},{v:ACRONYMS.length,l:'Acronyms'}];
+  const statsHtml = stats.map(s=>`
+    <div style="background:#16130f;border:1px solid #1c1810;border-radius:10px;padding:.8rem .5rem;text-align:center">
+      <div style="font-family:Georgia,serif;font-size:1.45rem;font-weight:700;color:#C8A96E">${s.v}</div>
+      <div style="font-size:.6rem;color:#3a2e20;text-transform:uppercase;letter-spacing:.1em">${s.l}</div>
+    </div>`).join('');
+
+  const modsHtml = CURRICULUM.map(m => {
+    const done = m.topics.filter(t=>state.completed.has(t.id)).length;
+    const pills = m.topics.slice(0,4).map(t=>`<span style="font-size:.6rem;background:${state.completed.has(t.id)?m.color+'20':'#1a1610'};border:1px solid ${state.completed.has(t.id)?m.color+'50':'#1c1810'};border-radius:4px;padding:.12rem .45rem;color:${state.completed.has(t.id)?m.color:'#3a2e20'}">${t.title}</span>`).join('');
+    const more = m.topics.length>4?`<span style="font-size:.6rem;color:#2a2018">+${m.topics.length-4}</span>`:'';
+    const pct = (done/m.topics.length)*100;
+    return `
+    <div class="mc" onclick="navigate('module','${m.id}')" style="background:#16130f;border:1px solid #1c1810;border-left:3px solid ${m.color};border-radius:12px;padding:1rem 1.1rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem">
+        <div style="display:flex;align-items:center;gap:.65rem">
+          <span style="font-size:1.2rem">${m.icon}</span>
+          <div><div style="font-weight:600;font-size:.88rem;color:#e8dcc8">${m.title}</div><div style="font-size:.7rem;color:#3a2e20">${m.subtitle}</div></div>
+        </div>
+        <div style="font-size:.7rem;color:${m.color};font-weight:600">${done}/${m.topics.length}</div>
+      </div>
+      <div style="display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.55rem">${pills}${more}</div>
+      <div style="height:2px;background:#1c1810;border-radius:1px"><div style="height:100%;width:${pct}%;background:${m.color};border-radius:1px;transition:width .5s"></div></div>
+    </div>`;
+  }).join('');
+
+  return `
+    <div style="margin-bottom:1.6rem">
+      <h1 style="margin-bottom:.55rem">Finance & Banking<br><span style="color:#C8A96E">from First Principles</span></h1>
+      <p style="color:#4a4030;font-size:.8rem;line-height:1.65">33 deep-written lessons for your Airwallex, Wise & tripla interviews. Diagrams, examples, PM context, interview Q&As. Fully offline — no API, no cost.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1.6rem">${statsHtml}</div>
+    <div style="display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.4rem">${modsHtml}</div>
+    <div style="padding:.85rem 1rem;background:#16130f;border-radius:10px;border:1px solid #1c1810;font-size:.77rem;color:#3a2e20;line-height:1.65">
+      <span style="color:#7a6e60;font-weight:500">🎯 Recommended path: </span>
+      <span style="color:#C8A96E">Foundations</span> → <span style="color:#6B8FD4">Payments</span> → <span style="color:#D4836B">Compliance</span> → <span style="color:#B87FC4">Financial Crime</span> → <span style="color:#9B7ED4">AI in Finance</span>
+    </div>`;
+}
+
+function renderModule(mod) {
+  const rows = mod.topics.map((t,i) => {
+    const done = state.completed.has(t.id);
+    return `
+    <div class="tr" onclick="navigate('lesson','${mod.id}','${t.id}')" style="background:#16130f;border:1px solid ${done?mod.color+'40':'#1c1810'};border-radius:10px;padding:.85rem 1rem;display:flex;align-items:center;gap:.8rem">
+      <div style="width:24px;height:24px;border-radius:50%;flex-shrink:0;background:${done?mod.color:'#1a1610'};border:1px solid ${done?mod.color:'#2a2418'};display:flex;align-items:center;justify-content:center;font-size:.67rem;color:${done?'#0f0d0a':'#3a2e20'};font-weight:700">${done?'✓':i+1}</div>
+      <div style="flex:1">
+        <div style="font-weight:500;font-size:.85rem;color:#e0d8c8">${t.title}</div>
+        <div style="font-size:.7rem;color:#3a2e20;margin-top:.1rem">${t.desc}</div>
+      </div>
+      <span style="color:#2a2018">›</span>
+    </div>`;
+  }).join('');
+
+  return `
+    <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:1.3rem">
+      <span style="font-size:1.7rem">${mod.icon}</span>
+      <div>
+        <h2 style="font-family:Georgia,serif;font-size:1.25rem;font-weight:700;color:${mod.color}">${mod.title}</h2>
+        <p style="font-size:.72rem;color:#3a2e20">${mod.subtitle} · ${mod.topics.length} lessons</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.5rem">${rows}</div>`;
+}
+
+function renderLesson(mod, topic, accent) {
+  const content = LESSONS[topic.id];
+  const rendered = renderMD(content, accent);
+  const idx = mod.topics.findIndex(t => t.id === topic.id);
+  const prev = idx > 0 ? mod.topics[idx-1] : null;
+  const next = idx < mod.topics.length-1 ? mod.topics[idx+1] : null;
+
+  const prevBtn = prev ? `<button onclick="navigate('lesson','${mod.id}','${prev.id}')" style="flex:1;background:#16130f;border:1px solid #1c1810;border-radius:9px;padding:.65rem;cursor:pointer;font-family:inherit;color:#4a4030;font-size:.73rem;text-align:left;transition:all .15s" onmouseover="this.style.borderColor='${accent}';this.style.color='${accent}'" onmouseout="this.style.borderColor='#1c1810';this.style.color='#4a4030'">← ${prev.title}</button>` : '';
+  const nextBtn = next ? `<button onclick="navigate('lesson','${mod.id}','${next.id}')" style="flex:1;background:#16130f;border:1px solid #1c1810;border-radius:9px;padding:.65rem;cursor:pointer;font-family:inherit;color:#4a4030;font-size:.73rem;text-align:right;transition:all .15s" onmouseover="this.style.borderColor='${accent}';this.style.color='${accent}'" onmouseout="this.style.borderColor='#1c1810';this.style.color='#4a4030'">${next.title} →</button>` : '';
+
+  return `
+    <div style="margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid #1a1610">
+      <div style="font-size:.62rem;color:${accent};text-transform:uppercase;letter-spacing:.1em;margin-bottom:.18rem">${mod.title}</div>
+      <h2 style="font-family:Georgia,serif;font-size:1.15rem;font-weight:700;color:#e8dcc8">${topic.title}</h2>
+      <p style="font-size:.7rem;color:#3a2e20;margin-top:.12rem">${topic.desc}</p>
+    </div>
+    <div style="background:#16130f;border:1px solid #1a1610;border-radius:12px;padding:1.3rem;margin-bottom:1rem">${rendered}</div>
+    <div style="display:flex;gap:.5rem;margin-bottom:.6rem">${prevBtn}${nextBtn}</div>
+    <button class="btn" onclick="navigate('module','${mod.id}')">← Back to ${mod.title}</button>`;
+}
+
+function renderGlossary() {
+  const q = state.glossarySearch.toLowerCase();
+  const filtered = ACRONYMS.filter(a =>
+    a.term.toLowerCase().includes(q) || a.full.toLowerCase().includes(q) || a.def.toLowerCase().includes(q)
+  );
+
+  const rows = filtered.map(a => {
+    const open = state.expandedAcronym === a.term;
+    const def = open ? `<p style="font-size:.78rem;color:#8a8070;line-height:1.62;margin-top:.45rem;padding-top:.45rem;border-top:1px solid #1a1610">${a.def}</p>` : '';
+    return `
+    <div class="ar" onclick="toggleAcronym('${a.term}')" style="background:#16130f;border:1px solid ${open?'#C8A96E35':'#1a1610'};border-radius:9px;padding:.7rem .85rem">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:baseline;gap:.55rem;flex:1;overflow:hidden">
+          <span style="font-weight:700;font-size:.85rem;color:#C8A96E;font-family:monospace;flex-shrink:0">${a.term}</span>
+          <span style="font-size:.72rem;color:#4a4030;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.full}</span>
+        </div>
+        <span style="color:#2a2018;font-size:.7rem;flex-shrink:0;margin-left:.5rem">${open?'▴':'▾'}</span>
+      </div>
+      ${def}
+    </div>`;
+  }).join('');
+
+  return `
+    <div style="margin-bottom:1rem">
+      <h2 style="font-family:Georgia,serif;font-size:1.25rem;font-weight:700;margin-bottom:.2rem">A–Z Acronym Glossary</h2>
+      <p style="font-size:.72rem;color:#3a2e20">${ACRONYMS.length} terms · payments, compliance, financial crime, regulation</p>
+    </div>
+    <input id="gsearch" value="${state.glossarySearch.replace(/"/g,'&quot;')}" oninput="updateSearch(this.value)" placeholder="Search: AML, SWIFT, PEP, MDR, OFAC..." style="margin-bottom:.8rem"/>
+    <div style="font-size:.65rem;color:#2a2018;margin-bottom:.65rem">${filtered.length} results</div>
+    <div style="display:flex;flex-direction:column;gap:.35rem">${rows}</div>`;
+}
+
+// ── Navigation ──
+function navigate(view, modId, topicId) {
+  state.view = view;
+  if (modId) state.activeModuleId = modId;
+  if (topicId) {
+    state.activeTopicId = topicId;
+    state.completed.add(topicId);
+    save();
+  }
+  render();
+}
+
+function goBack() {
+  if (state.view === 'lesson') navigate('module');
+  else navigate('home');
+}
+
+function toggleAcronym(term) {
+  state.expandedAcronym = state.expandedAcronym === term ? null : term;
+  renderGlossaryOnly();
+}
+
+function updateSearch(val) {
+  state.glossarySearch = val;
+  renderGlossaryOnly();
+}
+
+function renderGlossaryOnly() {
+  const page = document.getElementById('page');
+  if (page) page.innerHTML = renderGlossary();
+  // re-focus search
+  const inp = document.getElementById('gsearch');
+  if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+}
+
+// ── Boot ──
+render();
+</script>
+</body></html>
